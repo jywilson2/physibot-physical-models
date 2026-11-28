@@ -50,12 +50,29 @@ Sources (do not invent unsafe numbers):
 | Ackermann min turn radius | 0.4 m | Published |
 | Ground clearance | 24 mm | Published |
 | Drive modes | differential, Ackermann, tracked, Mecanum | Published |
-| On-robot compute (Pro) | NVIDIA Jetson Orin Nano | Published |
+| On-robot compute (Pro) | **NVIDIA Jetson Orin Nano** (stock with robot) | Published — **only assumed** course hardware |
 | LiDAR / depth | EAI T-mini Pro / Orbbec DaBai | Published |
 | Wheel radius | **0.040 m teaching estimate** | **Not** in AgileX body table — measure tire before physical runs |
 
 Course URDF: `code/ros2_ws/src/physibot_description/urdf/physibot_limo.urdf.xacro`
 (visual body box height 180 mm is a simplified hull; overall published height remains 251 mm).
+
+## On-robot compute: stock Orin Nano only
+
+**Assumed hardware for all labs / Part 2 fine-tune:** the **Jetson Orin Nano included by default with the AgileX Limo Pro**. Do **not** silently assume Orin NX, Orin Super kits, or other modules.
+
+| Question | Course answer |
+|----------|---------------|
+| Is stock Orin Nano enough for Part 2? | **Yes**, for the locked path: Spark does DreamerV3-class pretrain; Orin runs inference + **RSSM/dynamics-head** fine-tune (≤30 min, planner frozen). |
+| Mandatory upgrade? | **No.** Not required for course defaults. |
+| Optional software boost | “Orin Nano Super” performance modes are typically a **JetPack / power-mode software** path on the same module — follow current NVIDIA Jetson docs if staff choose to enable; still the same stock module. |
+| Optional hardware swap (Orin NX, etc.) | **Not assumed.** Orin NX can fit some Nano-class carriers, but AgileX Limo integration, cooling, and power must be confirmed with vendor/lab before any fleet change. Treat as optional lab-ops only. |
+
+Evidence / references:
+
+- [Limo Pro user manual — Jetson Orin Nano](https://github.com/agilexrobotics/limo_pro_doc/blob/master/Limo%20Pro%20user%20manual(EN).md) (IPC = Jetson Orin Nano)
+- [NVIDIA Jetson FAQ — Orin Nano Super vs hardware](https://developer.nvidia.com/embedded/faq) (Super often = software path on same hardware)
+- Course fine-tune defaults: [`learned-navigation.md`](learned-navigation.md), Part 2 Ch. 07 / Lab P2-04
 
 ## Course overlay plan
 

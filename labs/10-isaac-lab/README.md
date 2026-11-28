@@ -20,10 +20,12 @@ Sparks are shared backend compute (Ch. 13). Students are not assumed to own one.
 
 | Field | Value |
 |-------|-------|
-| Isaac Lab tag | **`v3.0.0`** (GA) |
+| Isaac Lab tag | **`v3.0.0`** (GA; kept for Spark + ROS — see `STATUS.md`) |
 | Permalink | https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0 |
+| Spark ops revision | NVIDIA playbook `release/3.0.0` @ `4b081ff69eee56bb65137b762f2d265eb92ec36e` when building on Spark |
 | ROS 2 via Lab | Humble (`ros2` Docker profile / `Dockerfile.ros2`) |
 | Course ROS image | `docker/compose.yaml` — separate from Isaac containers |
+| Smoke tasks | `Isaac-Cartpole`; on Spark also `Isaac-Velocity-Rough-H1` |
 
 Stick to the pin above unless the instructor updates `STATUS.md` and this README.
 
