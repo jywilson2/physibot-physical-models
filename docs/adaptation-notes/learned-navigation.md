@@ -7,7 +7,7 @@ Alternate Part 2 replaces the classical **AMCL → SLAM → Nav2** runtime arc w
 1. **DreamerV3-class RSSM** world-model training (Isaac Lab; DreamerNav-style: depth + local occupancy → RSSM),
 2. **BEV occupancy grid logits** as the neural map (first-class lab; height-aware 3D occ may project to BEV),
 3. **MPPI-in-latent** planning (Nav2 MPPI vocabulary continuity),
-4. **On-robot fine-tuning** on Limo Pro / Orin Nano (Sparks for heavy jobs).
+4. **On-robot fine-tuning** on Limo Pro + **stock Jetson Orin Nano** (Sparks for heavy jobs).
 
 Priority for the WM choice: **household / indoor wheeled effectiveness**; stand-alone trainability is secondary.
 
@@ -21,6 +21,7 @@ Classical Nav2 adaptation notes ([`nav2.md`](nav2.md)) remain for the other trac
 | Neural map | BEV occupancy grid logits |
 | Planner | MPPI-in-latent |
 | Isaac Lab | **`v3.0.0`** + Humble `ros2` (kept for Spark + ROS; see [`isaac-lab.md`](isaac-lab.md)) |
+| Orin hardware | **Stock Limo Orin Nano only** (upgrade not required; see [`limo.md`](limo.md)) |
 | Orin fine-tune | **RSSM / dynamics head only**; planner frozen; **≤ 30 min** supervised session |
 | Capstone rubric | **30 / 25 / 20 / 15 / 10** |
 | Export path | Separate Quarto now; **eventually append** to main textbook PDF |
@@ -43,10 +44,12 @@ Classical Nav2 adaptation notes ([`nav2.md`](nav2.md)) remain for the other trac
 
 | Knob | Default |
 |------|---------|
+| Compute | **Stock Jetson Orin Nano** shipped with Limo Pro — do not assume NX/Super |
 | Updated modules | **Dynamics / RSSM head only** |
 | Encoder | Frozen unless lab documents a measured sim→real gap justifying light adaptation |
 | MPPI-in-latent planner | **Frozen** during on-robot fine-tune |
 | Max supervised session | **30 minutes** (ops / battery / safety — not a GPU pedagogy cap) |
+| Mandatory Orin upgrade? | **No** — stock Nano is enough for this scope; pretrain on Spark |
 
 ## Non-goals this sketch pass
 

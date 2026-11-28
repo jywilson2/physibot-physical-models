@@ -2,11 +2,11 @@
 
 **Phase:** Part 2 learned-navigation **sketch** on branch `learned_navigation` (addition to textbook; classical Nav2 track unchanged on `main`).  
 **Last updated:** 2026-11-28  
-**Active branch for this handoff:** `learned_navigation` (draft PR #7 → `main`; **keep draft** — do not merge / do not mark ready until professor approval)  
+**Active branch for this handoff:** `learned_navigation` (PR #7 → `main`; professor authorized merge)  
 **Default / classical track:** `main`  
 
 **Landed on main:** PR #1 (progressive labs), PR #2 (full textbook narrative), PR #3 (review packaging), PR #4 (labs STATUS), PR #5 (narrative STATUS), export refresh after #4/#5.  
-**This branch:** Alternate **Part 2** outline + chapter stubs + lab sketches (no full training pipelines yet). Teaching-stack defaults **fully locked 2026-11-28** (Q1–Q8; see below).
+**This branch:** Alternate **Part 2** outline + chapter stubs + lab sketches (no full training pipelines yet). Teaching-stack defaults **fully locked 2026-11-28** (Q1–Q8); **stock Limo Orin Nano** is the only assumed on-robot compute.
 
 ---
 
@@ -31,7 +31,7 @@
 | 2 | Neural map default | **BEV occupancy grid logits** (height-aware 3D occ may project into BEV). Not pure implicit NeRF as the lab default. |
 | 3 | Rollout planner | **MPPI-in-latent** (Nav2 MPPI vocabulary continuity). |
 | 4 | Isaac Lab pin + examples | Keep **`v3.0.0`** (GA). Best joint fit for **DGX Spark** + **ROS 2 Humble** (see rationale + example table below). |
-| 5 | Orin fine-tune | Default: **dynamics / RSSM head only**; **MPPI-in-latent frozen**; optional light encoder adapt only if sim→real gap is documented. Max supervised on-robot session: **30 minutes** (ops/battery/safety — not a GPU pedagogy cap). |
+| 5 | Orin fine-tune | Default: **dynamics / RSSM head only**; **MPPI-in-latent frozen**; optional light encoder adapt only if sim→real gap is documented. Max supervised on-robot session: **30 minutes** (ops/battery/safety — not a GPU pedagogy cap). Hardware: **stock Limo Pro Jetson Orin Nano only** — no Super/NX assumed; upgrade **not required** (see below). |
 | 6 | Cohort scheduling | **Second track** + skip guidance: required Ch. 01–06; skip classical 07–09 and Nav2-centric 10–14 when jumping to Part 2; optional contrast skim of 07–09 vocab only. |
 | 7 | Export packaging | **Eventually append** Part 2 into the main textbook PDF. Separate Quarto (`physibot-part2.qmd`) is the current sketch path; append into `physibot.qmd` / Pandoc chapter list in a later pass. |
 | 8 | Capstone rubric | **Keep 30 / 25 / 20 / 15 / 10** (technical / neural map / reproducibility / safety / clarity). |
@@ -71,6 +71,16 @@ Details: [`docs/adaptation-notes/isaac-lab.md`](docs/adaptation-notes/isaac-lab.
 
 Skip map detail: [`chapters/part2/00-outline.md`](chapters/part2/00-outline.md) § Part 1 → Part 2 skip map.
 
+### On-robot compute (stock Orin Nano)
+
+| Item | Decision |
+|------|----------|
+| Assumed hardware | **AgileX Limo Pro + default Jetson Orin Nano** shipped with the robot |
+| DreamerV3-class pretrain | **DGX Spark / Lab GPUs** — not Orin |
+| On-robot fine-tune | Feasible on **stock Orin Nano** with locked Q5 scope (RSSM head only, planner frozen, ≤30 min) |
+| Mandatory newer Orin (NX / etc.)? | **No** — not required for course labs |
+| Optional upgrade reference | Orin Nano “Super” modes ≈ JetPack/power-mode software on the same module; Orin NX module swap only as optional lab-ops after AgileX/lab confirmation — see [`docs/adaptation-notes/limo.md`](docs/adaptation-notes/limo.md) |
+
 ### Remaining STATUS open items
 
 None for the Part 2 teaching-stack questionnaire (Q1–Q8 locked). Still open for later implementation / ops (not inventable here): JetPack/image pins on LMS; fleet tire radius measurement; stub laser license swap.
@@ -80,7 +90,7 @@ None for the Part 2 teaching-stack questionnaire (Q1–Q8 locked). Still open fo
 - No production policy weights or full training pipelines in this pass.
 - Do **not** delete Nav2 content from the classical tree / `main` intent.
 - Do **not** rewrite Part 1 as if Nav2 were gone globally.
-- Keep draft PR #7 **draft** until professor explicitly approves merge.
+- Do **not** silently assume Orin NX / Super / other modules beyond the stock Limo Orin Nano.
 
 ---
 

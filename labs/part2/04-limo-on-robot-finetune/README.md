@@ -1,19 +1,23 @@
 # Lab P2-04 — Limo on-robot fine-tuning (sketch)
 
 **Chapters:** Part 2 · 06–07 (Spark scale in P2-08 as needed)  
-**Hardware:** sim gate first; then **AgileX Limo Pro + Orin Nano**  
+**Hardware:** sim gate first; then **AgileX Limo Pro + stock Jetson Orin Nano** (module shipped with the robot)  
 **Status:** outline — fine-tune defaults **locked**; no hard GPU-time caps
 
 ## Goal
 
-Deploy a sim-validated world-model / planner stack to the Orin Nano and run a
-**supervised on-robot fine-tune** under lab safety rules. Heavy pretrain may
-use DGX Sparks; Orin focuses on inference + light **RSSM-head** updates.
+Deploy a sim-validated world-model / planner stack to the **stock** Orin Nano and
+run a **supervised on-robot fine-tune** under lab safety rules. Heavy pretrain
+uses DGX Sparks; Orin focuses on inference + light **RSSM-head** updates.
+**Do not assume Orin NX / Super hardware** — stock Nano is the course target and
+is sufficient for these defaults (upgrade optional reference only; see
+[`docs/adaptation-notes/limo.md`](../../../docs/adaptation-notes/limo.md)).
 
 ## Locked fine-tune defaults (2026-11-28)
 
 | Knob | Default |
 |------|---------|
+| On-robot compute | **Stock Limo Orin Nano only** |
 | Updated modules | **Dynamics / RSSM head only** |
 | Encoder | Frozen unless the lab documents a measured sim→real gap (then light adapt only) |
 | MPPI-in-latent planner | **Frozen** |

@@ -1,16 +1,17 @@
 # Lab 12 — Orin Nano deploy (documentation-first)
 
 **Chapter:** 12 — Orin Nano deploy  
-**Hardware:** AgileX Limo Pro + **NVIDIA Jetson Orin Nano** (on-robot)  
+**Hardware:** AgileX Limo Pro + **stock NVIDIA Jetson Orin Nano** (module shipped with the robot)  
 **Backend (optional):** DGX Spark for any prior Isaac training (Lab 10) — not required on the robot  
 
 This lab is **procedure + smoke checklist**. Course CI does **not** talk to a physical robot.
+Do **not** silently assume Orin NX / Super hardware — see [`docs/adaptation-notes/limo.md`](../../docs/adaptation-notes/limo.md).
 
 ## Roles: Orin vs DGX Spark
 
 | Machine | Role in this lab |
 |---------|------------------|
-| **Orin Nano** (on Limo Pro) | Drivers, sensors, Nav2 / localization at the edge |
+| **Stock Orin Nano** (on Limo Pro) | Drivers, sensors, Nav2 / localization at the edge |
 | **DGX Spark** | Offline training / Isaac Lab only — do not run Spark as the robot computer |
 | Student laptop | SSH / RViz / teleop client on the lab network |
 

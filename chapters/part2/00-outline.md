@@ -6,7 +6,7 @@
 
 ## What this Part 2 is
 
-An **alternate navigation arc** that replaces the classical **AMCL → SLAM / occupancy → Nav2** sequence with a **latent world-model** stack: train a **DreamerV3-class RSSM** in Isaac Lab (DreamerNav-style: depth + local occupancy → RSSM), build **BEV occupancy grid logits** as the neural map, plan with **MPPI-in-latent**, then **fine-tune on the AgileX Limo Pro** (Orin Nano / DGX Spark backends). Sim-first still applies; GPU time is **not** hard-capped for students.
+An **alternate navigation arc** that replaces the classical **AMCL → SLAM / occupancy → Nav2** sequence with a **latent world-model** stack: train a **DreamerV3-class RSSM** in Isaac Lab (DreamerNav-style: depth + local occupancy → RSSM), build **BEV occupancy grid logits** as the neural map, plan with **MPPI-in-latent**, then **fine-tune on the AgileX Limo Pro** using the **stock Jetson Orin Nano** (heavy pretrain on DGX Sparks). Sim-first still applies; GPU time is **not** hard-capped for students.
 
 This Part 2 is a **second track** that **sits as an addition** beside the existing textbook. It does **not** delete or globally rewrite Chapters 07–09 on `main`. Cohorts may run the classical Nav2 track, this learned-nav track, or both as staff assign.
 
@@ -79,7 +79,7 @@ ROS 2 **Humble** and Isaac Lab **`v3.0.0`** pins match Part 1 (`STATUS.md`).
 | P2-04 | `04-latent-state-and-localization.md` | Latent state & localization | Sim |
 | P2-05 | `05-planning-via-latent-rollout.md` | Planning via latent rollout | Sim |
 | P2-06 | `06-sim-to-real-learned-nav.md` | Sim-to-real for learned navigation | Sim → lab |
-| P2-07 | `07-orin-on-robot-finetune.md` | Orin Nano on-robot fine-tuning | **Limo + Orin** |
+| P2-07 | `07-orin-on-robot-finetune.md` | Orin Nano on-robot fine-tuning | **Limo + stock Orin Nano** |
 | P2-08 | `08-dgx-spark-world-model-scale.md` | DGX Spark world-model scale | **Lab Sparks** |
 | P2-09 | `09-capstone-learned-navigation.md` | Capstone: learned navigation | Lab as assigned |
 
