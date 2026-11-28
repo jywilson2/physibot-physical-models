@@ -104,4 +104,4 @@ Prefer adapting existing Isaac Lab / ROS 2 Humble / Limo examples over greenfiel
 
 - Shipping trained policy weights or a full student GPU cluster playbook.
 - Removing Nav2 packages / labs from the classical tree.
-- Inventing Isaac Lab tutorial names, Orin fine-tune scope, or final capstone rubric weights (still open in `STATUS.md`).
+- Claiming first-party DreamerV3 or Limo gym tasks exist on the Lab pin (adapt Cartpole / H1 / Jetbot + course RSSM overlay instead).

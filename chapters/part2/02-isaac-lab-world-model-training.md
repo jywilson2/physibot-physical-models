@@ -7,8 +7,8 @@
 
 ## Learning outcomes
 
-1. Run Isaac Lab via the official **`ros2`** Docker profile (**Humble**) pinned for the term (`v3.0.0` unless `STATUS.md` updates).
-2. Adapt an existing Lab wheeled / locomotion or imagination-style example into a **DreamerV3-class RSSM** training loop (no greenfield task suite; exact upstream example names still open — STATUS Q4).
+1. Run Isaac Lab via the official **`ros2`** Docker profile (**Humble**) at pin **`v3.0.0`** (kept for DGX Spark + ROS — see `STATUS.md` Q4).
+2. Adapt upstream examples into a **DreamerV3-class RSSM** training loop: RL smoke **`Isaac-Cartpole`**, Spark sample **`Isaac-Velocity-Rough-H1`**, wheeled via Jetbot/diff-drive + external-task template (no first-party Limo gym ID on the pin).
 3. Log checkpoints, rollouts, and metrics into the course artifact layout (not git blobs).
 4. Explain sim-first gates before any on-robot fine-tune.
 
@@ -24,7 +24,7 @@ Prefer:
 2. Course overlay mounts of `code/ros2_ws` as documented in Lab 10 / Part 2 Lab 1.
 3. Small teaching configs first; scale on Sparks (P2-08) without inventing a new cluster OS.
 
-Exact upstream example names remain an **open STATUS question** (tutorials rename across Lab versions).
+Concrete paths: [`docs/adaptation-notes/isaac-lab.md`](../../docs/adaptation-notes/isaac-lab.md). DreamerV3-class RSSM itself is a **course overlay** (no DreamerV3 gym ID upstream on `v3.0.0`).
 
 ## 2.3 Section skeleton (to expand)
 

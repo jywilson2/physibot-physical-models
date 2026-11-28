@@ -31,5 +31,5 @@ Course policy for this track: **no hard student GPU-time caps** as a pedagogical
 
 ## Pedagogical defaults (sketch)
 
-- Same Isaac Lab **`v3.0.0`** pin as P2-02 unless staff announce otherwise.
-- Prefer adapting Lab’s Docker / `container.py` path over custom cluster scripts.
+- Same Isaac Lab **`v3.0.0`** pin as P2-02; on Spark follow NVIDIA playbook revision when it differs from the annotated tag (`STATUS.md` Q4).
+- Prefer adapting Lab’s Docker / `container.py` path over custom cluster scripts; smoke with **`Isaac-Velocity-Rough-H1`**.

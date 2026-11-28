@@ -2,13 +2,22 @@
 
 **Chapters:** Part 2 · 06–07 (Spark scale in P2-08 as needed)  
 **Hardware:** sim gate first; then **AgileX Limo Pro + Orin Nano**  
-**Status:** outline only — fine-tune allowed; no hard GPU-time caps
+**Status:** outline — fine-tune defaults **locked**; no hard GPU-time caps
 
 ## Goal
 
 Deploy a sim-validated world-model / planner stack to the Orin Nano and run a
 **supervised on-robot fine-tune** under lab safety rules. Heavy pretrain may
-use DGX Sparks; Orin focuses on inference + light updates.
+use DGX Sparks; Orin focuses on inference + light **RSSM-head** updates.
+
+## Locked fine-tune defaults (2026-11-28)
+
+| Knob | Default |
+|------|---------|
+| Updated modules | **Dynamics / RSSM head only** |
+| Encoder | Frozen unless the lab documents a measured sim→real gap (then light adapt only) |
+| MPPI-in-latent planner | **Frozen** |
+| Max supervised session | **30 minutes** (ops / battery / safety — not a GPU pedagogy cap) |
 
 ## Prefer adapting
 
@@ -21,16 +30,16 @@ use DGX Sparks; Orin focuses on inference + light updates.
 1. Pass P2-06 go / no-go checklist (sim metrics + e-stop drill).
 2. Bring up sensors + teleop on Orin; verify TF / DDS / `ROS_DOMAIN_ID`.
 3. Run frozen inference to a short goal; log interventions.
-4. Collect fine-tune data; update allowed modules; re-evaluate same course.
+4. Collect fine-tune data; update **RSSM / dynamics head only**; keep planner frozen; stop by **30 minutes**.
 5. Rollback plan tested once.
 
 ## Acceptance (sketch)
 
 - [ ] Before/after metrics table.
+- [ ] Evidence that planner stayed frozen and session ≤ 30 minutes.
 - [ ] Safety abort demonstrated (or dry-run documented if hardware unavailable).
 - [ ] No claim of unlimited hallway autonomy — fine-tune is supervised.
 
-## Open
+## Open (ops / LMS)
 
-- Which modules are fine-tuned by default (dynamics only vs. full RSSM) and max supervised session length — **STATUS Q5** (still open).
 - Exact JetPack / image pins for the term (may stay LMS-local).

@@ -44,17 +44,17 @@ Start from a sim-validated checkpoint; perform a supervised fine-tune on Orin (o
 | Safety | Checklist from P2-06; e-stop drill if physical |
 | Artifacts | Checkpoint IDs + metrics on shared storage, not git LFS dumps |
 
-## 9.4 Rubric weights (placeholder)
+## 9.4 Rubric weights (locked)
 
-| Criterion | Weight (draft) |
-|-----------|----------------|
-| Technical correctness of WM / planner story | 30% |
-| Neural mapping / evaluation honesty | 25% |
-| Reproducibility (pins, scripts, logs) | 20% |
-| Safety & limitations | 15% |
-| Clarity of report / demo | 10% |
+| Criterion | Weight |
+|-----------|--------|
+| Technical correctness of WM / planner story | **30%** |
+| Neural mapping / evaluation honesty | **25%** |
+| Reproducibility (pins, scripts, logs) | **20%** |
+| Safety & limitations | **15%** |
+| Clarity of report / demo | **10%** |
 
-Draft placeholder only — **STATUS Q8 still open**; do not treat these weights as final.
+Locked 2026-11-28 (STATUS Q8): keep **30 / 25 / 20 / 15 / 10**.
 
 ## Pedagogical defaults (sketch)
 
