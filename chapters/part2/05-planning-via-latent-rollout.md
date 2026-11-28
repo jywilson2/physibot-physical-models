@@ -7,21 +7,21 @@
 
 ## Learning outcomes
 
-1. Formulate goal-directed navigation as **search / optimization over imagined latent trajectories**.
-2. Interface a rollout planner to ROS 2 (`cmd_vel` or short trajectory) on the course Limo footprint.
-3. Use learned occupancy (P2-03) as a constraint or cost inside the rollout.
+1. Formulate goal-directed navigation as **MPPI-in-latent** over imagined RSSM trajectories.
+2. Interface the latent MPPI planner to ROS 2 (`cmd_vel` or short trajectory) on the course Limo footprint.
+3. Use **BEV occupancy logits** (P2-03) as a constraint or cost inside the rollout.
 4. Debug open-loop imagination failures vs. classical costmap / controller failures.
 
 ## 5.1 Nav2 is the other track
 
-This chapter is **not** “plug a network into Nav2’s controller.” Locked decision: replace the Nav2 navigation arc. Students may still *read* Ch. 09 for vocabulary (goals, footprints, recoveries), but the executable story here is:
+This chapter is **not** “plug a network into Nav2’s controller.” Locked decision: replace the Nav2 navigation arc with **MPPI-in-latent** (same sampling vocabulary as Nav2 MPPI, different runtime). Students may optionally *skim* Ch. 09 for vocabulary (goals, footprints, recoveries), but the executable story here is:
 
 ```text
 Goal (pose or latent target)
    ↓
-Sample / optimize action sequence a_{t:t+H}
+MPPI: sample action sequences a_{t:t+H}
    ↓
-Roll out ẑ with f_ψ (+ occupancy / reward heads)
+Roll out ẑ with RSSM f_ψ (+ BEV occupancy / reward heads)
    ↓
 Execute first action(s) → cmd_vel; replan
 ```
@@ -30,8 +30,8 @@ Execute first action(s) → cmd_vel; replan
 
 | § | Working title | Notes |
 |---|----------------|-------|
-| 5.2 | Planners | CEM / MPPI-in-latent / shooting MPC — pick teaching default later |
-| 5.3 | Costs | Goal distance, collision from neural map, control smoothness |
+| 5.2 | Planners | **MPPI-in-latent** (locked); brief contrast with CEM / shooting MPC |
+| 5.3 | Costs | Goal distance, collision from **BEV logits**, control smoothness |
 | 5.4 | Receding horizon | Replan rate vs. Orin compute budget (preview P2-07) |
 | 5.5 | Safety layers | Hard clamps, footprint, e-stop — independent of the WM |
 
@@ -42,5 +42,5 @@ Execute first action(s) → cmd_vel; replan
 
 ## Pedagogical defaults (sketch)
 
-- Teaching planner family: **TBD** (open in `STATUS.md`); lean toward receding-horizon sampling for continuity with Nav2 MPPI vocabulary.
+- Teaching planner family: **MPPI-in-latent** (locked 2026-11-28; Nav2 MPPI vocabulary continuity).
 - Output: `/cmd_vel` compatible with Part 1 sim packages.

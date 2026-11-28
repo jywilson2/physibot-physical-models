@@ -6,9 +6,10 @@
 
 ## Goal
 
-Produce a **learned occupancy / neural map** artifact from sim trajectories
-(and/or world-model latents from Lab P2-01). This map must be queryable by the
-latent rollout planner (Lab P2-03).
+Produce a **BEV occupancy grid logits** artifact from sim trajectories (and/or
+RSSM latents from Lab P2-01). Height-aware 3D occ may project into BEV. The map
+must be queryable by **MPPI-in-latent** (Lab P2-03). Pure implicit NeRF is
+**not** the lab default.
 
 ## Prefer adapting
 
@@ -19,16 +20,12 @@ latent rollout planner (Lab P2-03).
 ## Student path (sketch)
 
 1. Collect or replay a sim trajectory with known free/occupied labels.
-2. Train or fit a teaching-scale map head (grid logits / BEV — default TBD).
+2. Train or fit a teaching-scale **BEV occupancy logits** head.
 3. Export map artifact + evaluation (precision/recall or IoU; safety-weighted).
 4. Visualize overlay vs. classical occupancy for contrast (optional).
 
 ## Acceptance (sketch)
 
-- [ ] Reproducible artifact + metric dump.
+- [ ] Reproducible BEV logits artifact + metric dump.
 - [ ] Written note on false-free vs. false-occupied asymmetry.
 - [ ] Explicitly **not** graded as “run slam_toolbox” (that remains classical Lab 08).
-
-## Open
-
-- Teaching default representation (BEV vs. grid vs. implicit) — professor review.

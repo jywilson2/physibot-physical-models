@@ -8,13 +8,13 @@
 ## Learning outcomes
 
 1. Run Isaac Lab via the official **`ros2`** Docker profile (**Humble**) pinned for the term (`v3.0.0` unless `STATUS.md` updates).
-2. Adapt an existing Lab wheeled / locomotion or imagination-style example into a **world-model training** loop (no greenfield task suite).
+2. Adapt an existing Lab wheeled / locomotion or imagination-style example into a **DreamerV3-class RSSM** training loop (no greenfield task suite; exact upstream example names still open — STATUS Q4).
 3. Log checkpoints, rollouts, and metrics into the course artifact layout (not git blobs).
 4. Explain sim-first gates before any on-robot fine-tune.
 
 ## 2.1 Isaac Lab as the Part 2 training home
 
-In the classical track, Isaac Lab appears late (Ch. 10) after Nav2 literacy. In this alternate Part 2, Lab is the **primary** place students train \(e_\phi, f_\psi,\) and map heads. Everyday ROS still uses [`docker/compose.yaml`](../../docker/compose.yaml); Lab uses upstream containers ([`docs/adaptation-notes/isaac-lab.md`](../../docs/adaptation-notes/isaac-lab.md)).
+In the classical track, Isaac Lab appears late (Ch. 10) after Nav2 literacy. In this alternate Part 2, Lab is the **primary** place students train the **RSSM** (\(e_\phi, f_\psi,\)) and **BEV occupancy** heads. Everyday ROS still uses [`docker/compose.yaml`](../../docker/compose.yaml); Lab uses upstream containers ([`docs/adaptation-notes/isaac-lab.md`](../../docs/adaptation-notes/isaac-lab.md)).
 
 ## 2.2 Adapt, don’t invent
 
@@ -31,7 +31,7 @@ Exact upstream example names remain an **open STATUS question** (tutorials renam
 | § | Working title | Notes |
 |---|----------------|-------|
 | 2.3 | Env + observation design | Proprioception, camera/lidar encodings for Limo-class |
-| 2.4 | Training loop sketch | Dataset / online rollouts, losses for dynamics + reconstruction / occupancy |
+| 2.4 | Training loop sketch | DreamerV3-class RSSM losses; depth + local occupancy inputs; BEV occupancy head |
 | 2.5 | Checkpoint hygiene | Same artifact rules as classical Ch. 13 |
 | 2.6 | ROS 2 bridge | When to emit latent goals vs. raw `cmd_vel` |
 
@@ -43,4 +43,5 @@ Exact upstream example names remain an **open STATUS question** (tutorials renam
 ## Pedagogical defaults (sketch)
 
 - Pin: Isaac Lab **`v3.0.0`** + Humble `ros2` profile until re-verified.
+- WM family: **DreamerV3-class RSSM** (household effectiveness first).
 - No hard student GPU-time caps; queue etiquette still applies on Sparks.

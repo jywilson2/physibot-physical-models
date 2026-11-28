@@ -1,6 +1,6 @@
 ---
 title: "PhysiBot Part 2"
-subtitle: "Learned Navigation (Alternate Track) — Sketch"
+subtitle: "Learned Navigation (Second Track) — Sketch; eventually append to main PDF"
 author: "PhysiBot contributors"
 date: last-modified
 license: "CC BY-NC 4.0"

@@ -32,5 +32,5 @@ use DGX Sparks; Orin focuses on inference + light updates.
 
 ## Open
 
-- Which modules are fine-tuned by default (dynamics only vs. full WM).
+- Which modules are fine-tuned by default (dynamics only vs. full RSSM) and max supervised session length — **STATUS Q5** (still open).
 - Exact JetPack / image pins for the term (may stay LMS-local).

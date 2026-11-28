@@ -32,16 +32,18 @@ ROS 2 distro for all student containers: **Humble** (Isaac Lab–aligned). See `
 
 ## Alternate Part 2 — learned navigation (addition)
 
-On branch `learned_navigation`, an **alternate Part 2** explores latent world-model
-navigation that **replaces** the Nav2 / AMCL / SLAM arc for that track only. It is
-an **addition** to this textbook, not a global deletion of Chapters 07–09.
+On branch `learned_navigation`, a **second track** Part 2 explores latent world-model
+navigation (**DreamerV3-class RSSM**, **BEV occupancy logits**, **MPPI-in-latent**)
+that **replaces** the Nav2 / AMCL / SLAM arc for that track only. It is an
+**addition** to this textbook, not a global deletion of Chapters 07–09.
 
-- Outline + stubs: [`part2/00-outline.md`](part2/00-outline.md)
+- Outline + skip map + stubs: [`part2/00-outline.md`](part2/00-outline.md)
 - Labs sketch: [`../labs/part2/`](../labs/part2/)
-- Quarto: [`../textbook/physibot-part2.qmd`](../textbook/physibot-part2.qmd)
-- Review status / open questions: [`../STATUS.md`](../STATUS.md)
+- Quarto (separate for now; eventually append to main PDF): [`../textbook/physibot-part2.qmd`](../textbook/physibot-part2.qmd)
+- Locked defaults / remaining open Qs: [`../STATUS.md`](../STATUS.md)
 
-Shared foundation remains Chapters **01–06**. Classical **07–14** stay the Nav2 track.
+**Required before Part 2:** Chapters **01–06**. When jumping to Part 2, **skip**
+classical 07–09 and Nav2-centric 10–14 (optional vocab skim of 07–09 only).
 
 ## How to read
 

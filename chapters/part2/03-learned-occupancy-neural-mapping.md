@@ -7,18 +7,18 @@
 
 ## Learning outcomes
 
-1. Explain **learned occupancy** / neural mapping as a first-class navigation product (not a visualization side quest).
-2. Contrast grid occupancy from laser SLAM with continuous or hybrid neural map representations.
-3. Produce (or load) a course-format neural / learned-occupancy artifact usable by latent planning (P2-05).
+1. Explain **BEV occupancy grid logits** as a first-class navigation product (not a visualization side quest).
+2. Contrast classical laser SLAM occupancy grids with learned BEV logits (and optional height-aware 3D→BEV projection).
+3. Produce (or load) a course-format BEV occupancy artifact usable by **MPPI-in-latent** (P2-05).
 4. State failure modes (hallucinated free space, topology errors) and how to evaluate them in sim.
 
 ## 3.1 Why maps still matter
 
-World-model rollouts need somewhere to put “obstacle” and “goal.” Part 2 does **not** throw away maps; it changes how maps are **built and queried**. Learned occupancy may be:
+World-model rollouts need somewhere to put “obstacle” and “goal.” Part 2 does **not** throw away maps; it changes how maps are **built and queried**. The **locked teaching default** is **BEV occupancy grid logits** (not pure implicit NeRF):
 
-- A decoder head \(m = h_\eta(z)\) over latents,
-- A separate neural field / BEV network trained jointly or alternately,
-- A hybrid: classical prior map + learned residual occupancy.
+- A decoder / map head \(m = h_\eta(z)\) producing BEV logits over latents, and/or
+- A BEV network trained jointly or alternately with the RSSM,
+- Optional height-aware 3D occupancy that **projects into BEV** for planner queries.
 
 ## 3.2 First-class lab outcome
 
@@ -28,9 +28,9 @@ Locked decision: neural / learned occupancy is a **graded lab deliverable**. Stu
 
 | § | Working title | Notes |
 |---|----------------|-------|
-| 3.3 | Representations | Grid logits, BEV, implicit fields — pick one teaching default later |
+| 3.3 | Representations | **BEV occupancy grid logits** (default); 3D→BEV projection; why not NeRF-first |
 | 3.4 | Supervision | Pseudo-labels from sim ground truth vs. self-supervised |
-| 3.5 | Query API for planners | How P2-05 asks “is this latent trajectory in collision?” |
+| 3.5 | Query API for planners | How **MPPI-in-latent** scores collision / free space in BEV |
 | 3.6 | Comparison table | vs. Ch. 08 slam_toolbox / occupancy grid |
 
 ## 3.4 Exercises (sketch)
@@ -40,5 +40,5 @@ Locked decision: neural / learned occupancy is a **graded lab deliverable**. Stu
 
 ## Pedagogical defaults (sketch)
 
-- Teaching default representation: **TBD** (open question in `STATUS.md`) — lean toward BEV / grid logits for ROS familiarity.
+- Teaching default representation: **BEV occupancy grid logits** (locked 2026-11-28).
 - Keep Humble + course TF conventions (`map` / `odom` / `base_link`) even when the map is neural.

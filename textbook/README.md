@@ -9,7 +9,7 @@ and **DOCX**.
 | Tool | Role |
 |------|------|
 | [Quarto](https://quarto.org/) | Preferred: `textbook/physibot.qmd` → PDF / DOCX / HTML |
-| Quarto Part 2 sketch | `textbook/physibot-part2.qmd` → alternate learned-nav track |
+| Quarto Part 2 sketch | `textbook/physibot-part2.qmd` → alternate learned-nav track (separate for now; **eventually append** into the main textbook PDF) |
 | [Pandoc](https://pandoc.org/) + TeX Live | Fallback via `../docs/export-tools/export-stub.sh` |
 | Docker + `Dockerfile.textbook` | Reproducible PDF/DOCX with no host TeX |
 

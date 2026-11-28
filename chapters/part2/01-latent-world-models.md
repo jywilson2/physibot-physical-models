@@ -9,9 +9,9 @@
 
 By the end of this chapter you should be able to:
 
-1. Define a **latent world model** as encoder + dynamics + decoder (or reward/value head) used for navigation.
-2. Contrast **rollout-based planning** with classical global planners on occupancy costmaps.
-3. Place learned occupancy / neural maps as inputs or side products of the world model (preview of P2-03).
+1. Define a **DreamerV3-class RSSM** world model (encoder + latent dynamics + decoder / heads) used for navigation.
+2. Contrast **MPPI-in-latent** rollout planning with classical global planners on occupancy costmaps.
+3. Place **BEV occupancy grid logits** as inputs or side products of the world model (preview of P2-03).
 4. State why PhysiBot Part 2 treats Nav2 as the *other* track, not a residual wrapper around a neural policy.
 
 ## 1.1 From physical models to latent dynamics
@@ -28,17 +28,17 @@ Navigation then becomes: choose actions whose **imagined** rollouts reach a goal
 
 ## 1.2 Why not pure imitation of `cmd_vel`?
 
-Locked course architecture: **latent world model with rollout for planning**, not sensor→twist imitation as the primary story. Imitation can bootstrap, but the pedagogical spine is:
+Locked course architecture: **DreamerV3-class RSSM** with **MPPI-in-latent** planning — not sensor→twist imitation as the primary story. DreamerNav-style teaching path: **depth + local occupancy → RSSM**. Household / indoor wheeled effectiveness comes first; stand-alone trainability is secondary. Imitation can bootstrap, but the pedagogical spine is:
 
-- Learn \(f_\psi\) (and related heads) that support multi-step imagination.
-- Plan by searching or optimizing action sequences in latent space.
+- Learn RSSM dynamics \(f_\psi\) (and related heads) that support multi-step imagination.
+- Plan by **MPPI-style** sampling of action sequences in latent space.
 - Fine-tune on-robot when the gap shows up (P2-07).
 
 ## 1.3 Section skeleton (to expand)
 
 | § | Working title | Notes for full draft |
 |---|----------------|----------------------|
-| 1.3 | Taxonomy | RSSM-style, Dreamer-class, JEPA-like, occupancy-centric hybrids — teach *roles*, not one paper |
+| 1.3 | Taxonomy | Teaching default **DreamerV3-class RSSM**; briefly contrast JEPA-like / pure imitation for context |
 | 1.4 | Interfaces to ROS 2 | Observations in; `cmd_vel` / trajectory out; TF still matters |
 | 1.5 | Safety envelope | Rollouts do not remove e-stop, speed limits, or footprint checks |
 | 1.6 | Reading list | Pointers to upstream Isaac Lab / WM tutorials (staff-pinned each term) |
@@ -50,5 +50,5 @@ Locked course architecture: **latent world model with rollout for planning**, no
 
 ## Pedagogical defaults (sketch)
 
-- Architecture: **latent WM + rollout planning** (locked).
-- Classical Nav2 chapters remain available on the other track; do not delete them from student mental models—**contrast** them.
+- Architecture: **DreamerV3-class RSSM** + **BEV occupancy logits** + **MPPI-in-latent** (locked 2026-11-28).
+- Classical Nav2 chapters remain available on the other track; optional vocab skim only when jumping here—**contrast**, don’t require Labs 07–09.

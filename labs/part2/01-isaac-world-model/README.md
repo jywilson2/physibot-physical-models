@@ -9,8 +9,9 @@
 
 Stand up Isaac Lab (pinned tag in `STATUS.md`, **`v3.0.0`** baseline) with the
 official **`ros2`** / Humble profile and adapt an existing wheeled / locomotion
-example into a **minimal world-model training** loop (encoder + dynamics ±
-decoder). Deliver a teaching-scale checkpoint and logged prediction metrics.
+example into a **DreamerV3-class RSSM** training loop (DreamerNav-style:
+depth + local occupancy → RSSM). Deliver a teaching-scale checkpoint and logged
+prediction metrics. Household / indoor effectiveness is the priority.
 
 ## Prefer adapting
 
@@ -22,7 +23,7 @@ decoder). Deliver a teaching-scale checkpoint and logged prediction metrics.
 
 1. Verify pin + pull Lab image / clone tag per adaptation notes.
 2. Run a smoke env (cart / wheeled) from upstream docs.
-3. Enable a stub WM loss (reconstruction / next-latent) — **implementation TBD**.
+3. Enable a stub RSSM loss (reconstruction / next-latent / occupancy head) — **implementation later**.
 4. Export checkpoint + metrics JSON to the course artifact layout (not git).
 
 ## Acceptance (sketch)
@@ -33,4 +34,4 @@ decoder). Deliver a teaching-scale checkpoint and logged prediction metrics.
 
 ## Open
 
-- Exact upstream example name for the term (see `STATUS.md` Part 2 questions).
+- Exact Isaac Lab `v3.0.0` upstream example / tutorial names (**STATUS Q4** — still open).

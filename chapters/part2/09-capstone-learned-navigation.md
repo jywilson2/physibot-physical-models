@@ -54,7 +54,7 @@ Start from a sim-validated checkpoint; perform a supervised fine-tune on Orin (o
 | Safety & limitations | 15% |
 | Clarity of report / demo | 10% |
 
-Final weights TBD in professor review (`STATUS.md` open questions).
+Draft placeholder only — **STATUS Q8 still open**; do not treat these weights as final.
 
 ## Pedagogical defaults (sketch)
 
