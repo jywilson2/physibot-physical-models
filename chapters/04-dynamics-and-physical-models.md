@@ -9,7 +9,7 @@
 1. Contrast kinematic and dynamic models for wheeled robots and know when kinematics fail.
 2. Write a simple planar dynamic model with mass, drag, and actuator limits as structured parameters.
 3. Explain “physical models” as inductive bias for control and learning.
-4. Sketch how learned residual dynamics sit next to classical models—and how Isaac Lab supplies physics as a world model.
+4. Sketch how learned residual dynamics sit next to classical models—and how Isaac Lab supplies physics as a world model.[^fn-isaac-lab]
 
 ## 4.1 When kinematics are not enough
 
@@ -20,7 +20,7 @@ Chapter 03’s unicycle model assumes you get the \(v\) and \(\omega\) you ask f
 - Payload mass changes the transient response.
 - High speed + sharp yaw commands excite slip.
 
-Nav2 controllers that ignore dynamics still *work* at modest indoor speeds on a Limo-class robot—but tracking error, costmap collisions at corners, and sim-to-real gaps all grow when the plant is under-modeled. Physical models give you language for those failures.
+Nav2 controllers that ignore dynamics still *work* at modest indoor speeds on a Limo-class robot—but tracking error, costmap collisions at corners, and sim-to-real gaps all grow when the plant is under-modeled.[^fn-nav2-docs] Physical models give you language for those failures.
 
 ## 4.2 A minimal planar dynamic model
 
@@ -112,6 +112,9 @@ ros2 bag record -o limo_dyn_sweep /cmd_vel /odom
 
 
 **Runnable lab writeup:** [`labs/04-odometry-models/`](../labs/04-odometry-models/).
+
+[^fn-nav2-docs]: Navigation2 architecture and configuration; see [Bibliography: Nav2](#bib-nav2-docs).
+[^fn-isaac-lab]: Isaac Lab v3.0.0 installation and Humble ros2 profile; see [Bibliography: Isaac Lab](#bib-isaac-lab).
 
 ## Pedagogical defaults (resolved)
 

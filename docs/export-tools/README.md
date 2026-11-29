@@ -37,3 +37,7 @@ Chapter figures (`../textbook/figures/*.svg`) resolve via Pandoc
 `--resource-path=chapters:.`. PDF SVG embedding needs `rsvg-convert`
 (`librsvg2-bin`). Math uses `\(...\)` / `\[...\]`; the export script enables
 `tex_math_single_backslash` so XeLaTeX receives real math mode.
+
+Bibliography footnotes use Pandoc/Quarto Markdown (`[^fn-…]` + `#bib-…`
+anchors in `chapters/bibliography.md`). The classical Pandoc chapter list and
+both Quarto books include that file at the end.

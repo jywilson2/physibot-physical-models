@@ -17,13 +17,13 @@
 |------|---------|
 | Develop, debug Nav2 YAML, map in Gazebo | Student workstation + Docker |
 | Heavy Isaac Lab training | Lab DGX Sparks (Ch. 13) |
-| **On-robot autonomy** | **Jetson Orin Nano on Limo Pro** |
+| **On-robot autonomy** | **Jetson Orin Nano on Limo Pro**[^fn-jetson-orin] |
 
 The Orin Nano is not a mini-DGX. Budget CPU/GPU for drivers, lidar, AMCL, and controllers. Strip unused perception pipelines. Prefer the same Humble distro as simulation to minimize “works in Docker, fails on robot” surprises.
 
 ## 12.2 Image and bringup (vendor first)
 
-**Do not invent board support.** Follow AgileX + NVIDIA Jetson documentation for flashing/verifying the Orin Nano image used on the fleet. Course staff pin:
+**Do not invent board support.** Follow AgileX + NVIDIA Jetson documentation for flashing/verifying the Orin Nano image used on the fleet.[^fn-limo-ros2] Course staff pin:
 
 - OS / JetPack version
 - ROS 2 Humble install method on device (native vs. container-on-Orin)
@@ -119,6 +119,9 @@ Immediately after the run:
 
 
 **Runnable lab writeup:** [`labs/12-orin-deploy/`](../labs/12-orin-deploy/).
+
+[^fn-jetson-orin]: NVIDIA Jetson Orin (stock Orin Nano on Limo Pro); see [Bibliography: Jetson Orin](#bib-jetson-orin).
+[^fn-limo-ros2]: AgileX limo_ros2 packages (course humble pin); see [Bibliography: limo_ros2](#bib-limo-ros2).
 
 ## Pedagogical defaults (resolved)
 

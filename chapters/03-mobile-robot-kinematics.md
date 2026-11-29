@@ -32,7 +32,7 @@ Actuation rarely lets you command \(\dot q\) arbitrarily. Wheeled robots typical
 \begin{bmatrix} v \\ \omega \end{bmatrix}.
 \]
 
-This is the **unicycle** (or “single-track”) model. It is the workhorse of indoor mobile robotics and the mental model behind most Nav2 controllers for differential-drive bases.
+This is the **unicycle** (or “single-track”) model. It is the workhorse of indoor mobile robotics and the mental model behind most Nav2 controllers for differential-drive bases.[^fn-nav2-dwb]
 
 ## 3.2 Nonholonomic constraints (intuition first)
 
@@ -74,7 +74,7 @@ Car-like (Ackermann) steering uses road-wheel angle \(\delta\) and axle speed, o
 \dot\theta = \frac{v}{L}\tan\delta,
 \]
 
-with wheelbase \(L\). AgileX Limo Pro supports differential, Ackermann, tracked, and Mecanum modes ([Limo Pro user manual](https://github.com/agilexrobotics/limo_pro_doc/blob/master/Limo%20Pro%20user%20manual(EN).md)). PhysiBot pins upstream branch `humble` of [`limo_ros2`](https://github.com/agilexrobotics/limo_ros2) in [`docs/adaptation-notes/limo.md`](../docs/adaptation-notes/limo.md).
+with wheelbase \(L\). AgileX Limo Pro supports differential, Ackermann, tracked, and Mecanum modes ([Limo Pro user manual](https://github.com/agilexrobotics/limo_pro_doc/blob/master/Limo%20Pro%20user%20manual(EN).md)).[^fn-limo-pro-manual] PhysiBot pins upstream branch `humble` of [`limo_ros2`](https://github.com/agilexrobotics/limo_ros2)[^fn-limo-ros2] in [`docs/adaptation-notes/limo.md`](../docs/adaptation-notes/limo.md).
 
 For navigation chapters we standardize on a **differential-drive / unicycle** interface via `cmd_vel` unless a lab explicitly schedules Ackermann mode. That keeps Nav2 configs comparable to the official [Nav2 Getting Started](https://docs.nav2.org/) differential examples.
 
@@ -173,6 +173,10 @@ Compare path length and final pose error if you add 5% scale bias on \(v\).
 
 
 **Runnable lab writeup:** [`labs/03-kinematics-teleop/`](../labs/03-kinematics-teleop/).
+
+[^fn-nav2-dwb]: Nav2 DWB local controller (course teaching default); see [Bibliography: Nav2 DWB](#bib-nav2-dwb).
+[^fn-limo-pro-manual]: Published Limo Pro dimensions and specs; see [Bibliography: Limo Pro manual](#bib-limo-pro-manual).
+[^fn-limo-ros2]: AgileX limo_ros2 packages (course humble pin); see [Bibliography: limo_ros2](#bib-limo-ros2).
 
 ## Pedagogical defaults (resolved)
 

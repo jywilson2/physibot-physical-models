@@ -12,11 +12,11 @@
 
 ## 9.1 What “done” looks like
 
-Evidence that you can **navigate with a latent world model** on a Limo-class platform:
+Evidence that you can **navigate with a latent world model**[^fn-dreamerv3][^fn-dreamernav] on a Limo-class platform:
 
 - Containers / Lab pins match `STATUS.md`.
 - A narrative connects Part 1 physical models → latent dynamics → planned rollouts.
-- Neural / learned occupancy is shown as a first-class artifact.
+- Neural / learned occupancy is shown as a first-class artifact.[^fn-occworld]
 - Risks listed before physical motion.
 
 ## 9.2 Capstone options (sketch)
@@ -25,7 +25,7 @@ Choose **one** primary option (mixing only with instructor approval).
 
 ### Option A — World model + latent planner (sim)
 
-Train / adapt a teaching-scale WM in Isaac Lab; demonstrate goal reach via latent rollout in sim with metrics and failure analysis.
+Train / adapt a teaching-scale WM in Isaac Lab;[^fn-isaac-lab] demonstrate goal reach via latent rollout (MPPI-in-latent)[^fn-mppi-williams2017] in sim with metrics and failure analysis.
 
 ### Option B — Neural mapping focus
 
@@ -55,6 +55,12 @@ Start from a sim-validated checkpoint; perform a supervised fine-tune on Orin (o
 | Clarity of report / demo | **10%** |
 
 Locked 2026-11-28 (STATUS Q8): keep **30 / 25 / 20 / 15 / 10**.
+
+[^fn-dreamerv3]: DreamerV3 world model (course RSSM family); see [Bibliography: DreamerV3](#bib-dreamerv3).
+[^fn-dreamernav]: DreamerNav-style indoor world-model navigation; see [Bibliography: DreamerNav](#bib-dreamernav).
+[^fn-occworld]: OccWorld occupancy world model (neural map inspiration); see [Bibliography: OccWorld](#bib-occworld).
+[^fn-isaac-lab]: Isaac Lab v3.0.0 installation and Humble ros2 profile; see [Bibliography: Isaac Lab](#bib-isaac-lab).
+[^fn-mppi-williams2017]: Information-theoretic MPPI (sampling-based MPC); see [Bibliography: Williams MPPI](#bib-mppi-williams2017).
 
 ## Pedagogical defaults (sketch)
 

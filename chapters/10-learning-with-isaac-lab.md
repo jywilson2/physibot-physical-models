@@ -7,7 +7,7 @@
 ## Learning goals
 
 1. Place Isaac Lab in the PhysiBot stack as the physics + learning environment.
-2. Use the official Lab Docker profiles—especially `ros2` (Humble)—without forking Lab’s install path.
+2. Use the official Lab Docker profiles—especially `ros2` (Humble)—without forking Lab’s install path.[^fn-isaac-lab-docker]
 3. Adapt a minimal wheeled / locomotion example from Lab docs (not a greenfield task suite).
 4. Practice checkpoint hygiene for later sim-to-real and Spark workflows.
 
@@ -16,7 +16,7 @@
 | Tool | PhysiBot role |
 |------|----------------|
 | Gazebo / ros_gz + Nav2 | Integration labs: TF, maps, costmaps, student ROS packages |
-| **Isaac Lab** | Parallelized physics, RL / imitation, residual learning, domain randomization |
+| **Isaac Lab**[^fn-isaac-lab] | Parallelized physics, RL / imitation, residual learning, domain randomization |
 
 Both are simulators; they optimize for different pedagogies. Chapters 03–09 emphasize ROS 2 literacy. Chapters 10 and 13 emphasize **learning with physical models at scale**.
 
@@ -37,7 +37,7 @@ A *learned physical model* here might be a policy \(\pi(a\mid o)\) that respects
 
 | Field | Value |
 |-------|-------|
-| **Isaac Lab release** | **`v3.0.0`** (GA, 2026-10-20) |
+| **Isaac Lab release** | **`v3.0.0`** (GA, 2026-10-20)[^fn-isaac-lab-release] |
 | Clone | `git clone --branch v3.0.0 --depth 1 https://github.com/isaac-sim/IsaacLab.git` |
 | Docs | [Installation (v3.0.0)](https://isaac-sim.github.io/IsaacLab/v3.0.0/source/isaaclab/installation.html), [Release notes](https://isaac-sim.github.io/IsaacLab/v3.0.0/source/refs/release_notes.html), [GitHub release](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0) |
 | ROS 2 in Lab Docker | **`ros2` profile** → base image + **ROS 2 Humble** (`Dockerfile.ros2`) |
@@ -101,6 +101,11 @@ If the term enables Lab’s `ros2` profile with a demo publisher/subscriber, sho
 
 
 **Runnable lab writeup:** [`labs/10-isaac-lab/`](../labs/10-isaac-lab/).
+
+[^fn-isaac-lab]: Isaac Lab v3.0.0 installation and Humble ros2 profile; see [Bibliography: Isaac Lab](#bib-isaac-lab).
+[^fn-isaac-lab-release]: Isaac Lab GitHub release tag v3.0.0; see [Bibliography: Isaac Lab release](#bib-isaac-lab-release).
+
+[^fn-isaac-lab-docker]: Official Isaac Lab Docker / container workflows; see [Bibliography: Isaac Lab Docker](#bib-isaac-lab-docker).
 
 ## Pedagogical defaults (resolved)
 

@@ -13,14 +13,14 @@
 
 ## 6.1 Same physics, different brittle points
 
-Domain randomization and system ID from classical Ch. 11 still apply. Learned-nav adds:
+Domain randomization[^fn-domain-rand] and system ID from classical Ch. 11 still apply. Learned-nav adds:
 
 | Gap | Symptom |
 |-----|---------|
 | Encoder shift | Latent jumps; planner oscillates |
 | Dynamics bias | Rollouts optimistic on carpet / payload |
 | Neural map errors | Paths through real obstacles |
-| Compute latency | Horizon too short on Orin vs. Spark |
+| Compute latency | Horizon too short on Orin vs. Spark[^fn-jetson-orin][^fn-spark-isaac] |
 
 ## 6.2 Section skeleton (to expand)
 
@@ -35,6 +35,10 @@ Domain randomization and system ID from classical Ch. 11 still apply. Learned-na
 
 1. Draft a one-page go / no-go checklist specific to latent rollout (not Nav2 BT).
 2. Propose a fine-tune data budget (trajectories / minutes) without a hard GPU-time cap narrative.
+
+[^fn-domain-rand]: Domain randomization for sim-to-real transfer; see [Bibliography: Domain randomization](#bib-domain-rand).
+[^fn-jetson-orin]: NVIDIA Jetson Orin (stock Orin Nano on Limo Pro); see [Bibliography: Jetson Orin](#bib-jetson-orin).
+[^fn-spark-isaac]: NVIDIA DGX Spark Isaac Lab/Sim playbook; see [Bibliography: Spark Isaac](#bib-spark-isaac).
 
 ## Pedagogical defaults (sketch)
 

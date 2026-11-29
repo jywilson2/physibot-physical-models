@@ -23,6 +23,7 @@ CHAPTER_FILES = [
     "12-orin-nano-deploy.md",
     "13-dgx-spark-training.md",
     "14-capstone.md",
+    "bibliography.md",
 ]
 
 PART2_CHAPTER_FILES = [
@@ -63,6 +64,22 @@ def test_part2_qmd_includes_every_chapter() -> None:
     qmd = (ROOT / "textbook" / "physibot-part2.qmd").read_text(encoding="utf-8")
     for name in PART2_CHAPTER_FILES:
         assert name in qmd, f"physibot-part2.qmd missing include for {name}"
+
+
+def test_bibliography_wired_into_both_books_and_export() -> None:
+    bib = ROOT / "chapters" / "bibliography.md"
+    assert bib.is_file()
+    text = bib.read_text(encoding="utf-8")
+    assert text.count("{#bib-") >= 20
+    assert "Why cited" in text
+    qmd1 = (ROOT / "textbook" / "physibot.qmd").read_text(encoding="utf-8")
+    qmd2 = (ROOT / "textbook" / "physibot-part2.qmd").read_text(encoding="utf-8")
+    assert "bibliography.md" in qmd1
+    assert "bibliography.md" in qmd2
+    script = (ROOT / "docs" / "export-tools" / "export-stub.sh").read_text(
+        encoding="utf-8"
+    )
+    assert "bibliography.md" in script
 
 
 def test_export_script_lists_every_chapter() -> None:

@@ -7,14 +7,14 @@
 
 ## Learning outcomes
 
-1. Formulate goal-directed navigation as **MPPI-in-latent** over imagined RSSM trajectories.
+1. Formulate goal-directed navigation as **MPPI-in-latent**[^fn-mppi-williams2017] over imagined RSSM trajectories.[^fn-dreamerv3]
 2. Interface the latent MPPI planner to ROS 2 (`cmd_vel` or short trajectory) on the course Limo footprint.
-3. Use **BEV occupancy logits** (P2-03) as a constraint or cost inside the rollout.
+3. Use **BEV occupancy logits**[^fn-occworld] (P2-03) as a constraint or cost inside the rollout.
 4. Debug open-loop imagination failures vs. classical costmap / controller failures.
 
 ## 5.1 Nav2 is the other track
 
-This chapter is **not** “plug a network into Nav2’s controller.” Locked decision: replace the Nav2 navigation arc with **MPPI-in-latent** (same sampling vocabulary as Nav2 MPPI, different runtime). Students may optionally *skim* Ch. 09 for vocabulary (goals, footprints, recoveries), but the executable story here is:
+This chapter is **not** “plug a network into Nav2’s controller.” Locked decision: replace the Nav2 navigation arc with **MPPI-in-latent** (same sampling vocabulary as Nav2 MPPI,[^fn-nav2-mppi] different runtime). Students may optionally *skim* Ch. 09 for vocabulary (goals, footprints, recoveries), but the executable story here is:
 
 ```text
 Goal (pose or latent target)
@@ -39,6 +39,11 @@ Execute first action(s) → cmd_vel; replan
 
 1. Compare DWB local tracking on a costmap to MPPI-style sampling in latent space (one page).
 2. Given a hallucinated free corridor in the neural map, describe a detection + fallback policy.
+
+[^fn-mppi-williams2017]: Information-theoretic MPPI (sampling-based MPC); see [Bibliography: Williams MPPI](#bib-mppi-williams2017).
+[^fn-dreamerv3]: DreamerV3 world model (course RSSM family); see [Bibliography: DreamerV3](#bib-dreamerv3).
+[^fn-nav2-mppi]: Nav2 MPPI controller configuration (sampling vocabulary); see [Bibliography: Nav2 MPPI](#bib-nav2-mppi).
+[^fn-occworld]: OccWorld occupancy world model (neural map inspiration); see [Bibliography: OccWorld](#bib-occworld).
 
 ## Pedagogical defaults (sketch)
 

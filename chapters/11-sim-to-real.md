@@ -30,14 +30,14 @@ Chapter 04 gave parameters; Chapter 05 gave observation models; Nav2 assumed bot
 
 **System identification.** Estimate \(m, c_v,\) wheel radius scale, latency from step responses and bagged trajectories on the *real* robot (or a high-fidelity sim that you trust). Feed identified parameters back into controllers and residual learners.
 
-**Domain randomization.** In Isaac Lab (Ch. 10), randomize friction, mass, sensor noise so policies are less brittle. Randomization without a safety envelope still fails on hardware—treat it as complementary, not magical.
+**Domain randomization.**[^fn-domain-rand] In Isaac Lab (Ch. 10), randomize friction, mass, sensor noise so policies are less brittle. Randomization without a safety envelope still fails on hardware—treat it as complementary, not magical.
 
 ## 11.3 Latency and compute
 
 Measure:
 
 1. Time from `/cmd_vel` publish to observed wheel response (or IMU surge).
-2. Laser → AMCL → controller loop rates on the Orin Nano target.
+2. Laser → AMCL → controller loop rates on the Orin Nano target.[^fn-jetson-orin]
 3. Whether Nav2 configurations that worked on a desktop still meet control rates on-robot.
 
 If the Orin Nano cannot sustain your sim CPU rate, simplify observation pipelines before blaming the algorithm.
@@ -92,6 +92,9 @@ Optional sim stress: add noise to `/scan` ranges and latency to `/cmd_vel` using
 - Zhao, Queralta, Westerlund — sim-to-real surveys in robotics (pick a current review)
 - Vendor Limo + Orin bringup safety notes
 - Course Chapters 04, 05, 10 as prerequisites
+
+[^fn-domain-rand]: Domain randomization for sim-to-real transfer; see [Bibliography: Domain randomization](#bib-domain-rand).
+[^fn-jetson-orin]: NVIDIA Jetson Orin (stock Orin Nano on Limo Pro); see [Bibliography: Jetson Orin](#bib-jetson-orin).
 
 ## Pedagogical defaults (resolved)
 

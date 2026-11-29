@@ -16,7 +16,7 @@
 
 Locked decision: **on-robot fine-tuning allowed**; no hard student GPU-time caps. That does **not** mean unsupervised overnight training on a busy hallway. Staff still set booking windows, e-stop ownership, and artifact paths ([`docs/adaptation-notes/limo.md`](../../docs/adaptation-notes/limo.md)).
 
-**Assumed compute:** only the **default Jetson Orin Nano included with the Limo Pro**. Do not silently assume Orin NX or other modules. Course conclusion: stock Nano is **sufficient** for Q5 fine-tune defaults; a hardware upgrade is **not required**. Heavy DreamerV3-class pretrain stays on Sparks (P2-08). Optional Super/NX notes are reference-only in the Limo adaptation note.
+**Assumed compute:** only the **default Jetson Orin Nano included with the Limo Pro**.[^fn-jetson-orin] Do not silently assume Orin NX or other modules. Course conclusion: stock Nano is **sufficient** for Q5 fine-tune defaults; a hardware upgrade is **not required**. Heavy DreamerV3-class[^fn-dreamerv3] pretrain stays on Sparks (P2-08).[^fn-spark-isaac] Optional Super/NX notes are reference-only in the Limo adaptation note.
 
 ## 7.2 Pedagogical defaults (locked 2026-11-28)
 
@@ -25,7 +25,7 @@ Locked decision: **on-robot fine-tuning allowed**; no hard student GPU-time caps
 | On-robot compute | **Stock Limo Orin Nano** | Only assumed hardware; no Super/NX required |
 | Updated modules | **Dynamics / RSSM head only** | Safer on stock Orin Nano; less catastrophic forgetting; matches physical-models pedagogy |
 | Encoder | **Frozen** by default | Optional **light** encoder adaptation only if the lab documents a measured sim→real gap |
-| MPPI-in-latent planner | **Frozen** during fine-tune | Keep planning costs / sampling stable while dynamics adapt |
+| MPPI-in-latent planner | **Frozen** during fine-tune[^fn-mppi-williams2017] | Keep planning costs / sampling stable while dynamics adapt |
 | Max supervised on-robot session | **30 minutes** | Ops / battery / safety envelope — **not** a GPU pedagogy cap |
 
 Progression: teleop → frozen inference → ≤30 min fine-tune → supervised eval → rollback check.
@@ -43,6 +43,11 @@ Progression: teleop → frozen inference → ≤30 min fine-tune → supervised 
 
 1. Write a fine-tune runbook with abort criteria (collision near-miss, thermal throttle, DDS loss) and a hard **30-minute** stop.
 2. Estimate Orin memory for teaching-scale RSSM-head updates; list what stays on Spark if OOM.
+
+[^fn-jetson-orin]: NVIDIA Jetson Orin (stock Orin Nano on Limo Pro); see [Bibliography: Jetson Orin](#bib-jetson-orin).
+[^fn-dreamerv3]: DreamerV3 world model (course RSSM family); see [Bibliography: DreamerV3](#bib-dreamerv3).
+[^fn-spark-isaac]: NVIDIA DGX Spark Isaac Lab/Sim playbook; see [Bibliography: Spark Isaac](#bib-spark-isaac).
+[^fn-mppi-williams2017]: Information-theoretic MPPI (sampling-based MPC); see [Bibliography: Williams MPPI](#bib-mppi-williams2017).
 
 ## Pedagogical defaults (sketch)
 

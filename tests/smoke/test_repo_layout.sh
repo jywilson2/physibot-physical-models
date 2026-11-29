@@ -9,6 +9,7 @@ required=(
   LICENSE-CODE
   chapters/00-outline.md
   chapters/14-capstone.md
+  chapters/bibliography.md
   chapters/part2/00-outline.md
   chapters/part2/09-capstone-learned-navigation.md
   textbook/physibot.qmd

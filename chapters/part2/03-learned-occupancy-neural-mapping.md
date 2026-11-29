@@ -7,14 +7,14 @@
 
 ## Learning outcomes
 
-1. Explain **BEV occupancy grid logits** as a first-class navigation product (not a visualization side quest).
+1. Explain **BEV occupancy grid logits**[^fn-occworld] as a first-class navigation product (not a visualization side quest).
 2. Contrast classical laser SLAM occupancy grids with learned BEV logits (and optional height-aware 3D→BEV projection).
 3. Produce (or load) a course-format BEV occupancy artifact usable by **MPPI-in-latent** (P2-05).
 4. State failure modes (hallucinated free space, topology errors) and how to evaluate them in sim.
 
 ## 3.1 Why maps still matter
 
-World-model rollouts need somewhere to put “obstacle” and “goal.” Part 2 does **not** throw away maps; it changes how maps are **built and queried**. The **locked teaching default** is **BEV occupancy grid logits** (not pure implicit NeRF):
+World-model rollouts need somewhere to put “obstacle” and “goal.” Part 2 does **not** throw away maps; it changes how maps are **built and queried**. The **locked teaching default** is **BEV occupancy grid logits** (not pure implicit NeRF); OccWorld-style occupancy forecasting[^fn-occworld-detail] motivates treating dense occupancy as a rollable scene state:
 
 - A decoder / map head \(m = h_\eta(z)\) producing BEV logits over latents, and/or
 - A BEV network trained jointly or alternately with the RSSM,
@@ -37,6 +37,9 @@ Locked decision: neural / learned occupancy is a **graded lab deliverable**. Stu
 
 1. Write a one-page comparison: classical `map` → `costmap_2d` vs. learned occupancy query in a rollout loop.
 2. Design a sim metric that penalizes false-free cells more than false-occupied (safety asymmetry).
+
+[^fn-occworld]: OccWorld occupancy world model (neural map inspiration); see [Bibliography: OccWorld](#bib-occworld).
+[^fn-occworld-detail]: OccWorld occupancy world model (neural map inspiration); see [Bibliography: OccWorld](#bib-occworld).
 
 ## Pedagogical defaults (sketch)
 

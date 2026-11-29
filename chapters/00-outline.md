@@ -28,12 +28,12 @@ Course launches: `description`, `sim_diff_drive`, `localization`, `mapping`,
 | 13 | `13-dgx-spark-training.md` | DGX Spark training workflows | **Lab DGX Sparks** |
 | 14 | `14-capstone.md` | Integrated project | Lab as assigned |
 
-ROS 2 distro for all student containers: **Humble** (Isaac Lab–aligned). See `STATUS.md`.
+ROS 2 distro for all student containers: **Humble** (Isaac Lab–aligned).[^fn-ros2-humble] See `STATUS.md`.
 
 ## Alternate Part 2 — learned navigation (addition)
 
 On branch `learned_navigation`, a **second track** Part 2 explores latent world-model
-navigation (**DreamerV3-class RSSM**, **BEV occupancy logits**, **MPPI-in-latent**)
+navigation (**DreamerV3-class RSSM**,[^fn-dreamerv3] **BEV occupancy logits**,[^fn-occworld] **MPPI-in-latent**[^fn-mppi-williams2017])
 that **replaces** the Nav2 / AMCL / SLAM arc for that track only. It is an
 **addition** to this textbook, not a global deletion of Chapters 07–09.
 
@@ -51,3 +51,12 @@ classical 07–09 and Nav2-centric 10–14 (optional vocab skim of 07–09 only)
 - Runnable labs (sim-first): `labs/` — start at `labs/README.md`.
 - Prefer upstream Nav2 / Isaac Lab / AgileX docs for flags that churn; chapters teach structure and pedagogy.
 - Textbook exports: see `textbook/README.md`.
+
+[^fn-ros2-humble]: Course ROS 2 Humble documentation hub; see [Bibliography: ROS 2 Humble](#bib-ros2-humble).
+[^fn-dreamerv3]: DreamerV3 world model (course RSSM family); see [Bibliography: DreamerV3](#bib-dreamerv3).
+[^fn-occworld]: OccWorld occupancy world model (neural map inspiration); see [Bibliography: OccWorld](#bib-occworld).
+[^fn-mppi-williams2017]: Information-theoretic MPPI (sampling-based MPC); see [Bibliography: Williams MPPI](#bib-mppi-williams2017).
+
+## Bibliography
+
+Course bibliography (footnotes throughout link here): [`bibliography.md`](bibliography.md).

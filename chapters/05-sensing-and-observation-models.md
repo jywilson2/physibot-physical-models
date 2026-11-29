@@ -13,7 +13,7 @@
 
 ## 5.1 Sensors as the other half of the physical model
 
-Motion models predict how state evolves; **observation models** predict what sensors should see. Estimation (Ch. 06–07) multiplies these stories in probability. A beautiful process model with a wrong laser extrinsic will still diverge.
+Motion models predict how state evolves; **observation models** predict what sensors should see. Estimation (Ch. 06–07) multiplies these stories in probability.[^fn-probabilistic-robotics] A beautiful process model with a wrong laser extrinsic will still diverge.
 
 On AgileX Limo-class platforms you typically meet some mix of:
 
@@ -24,7 +24,7 @@ On AgileX Limo-class platforms you typically meet some mix of:
 | Depth / RGB camera | `sensor_msgs/Image`, point clouds | Optional perception labs |
 | Wheel encoders | often inside `/odom` | Dead reckoning |
 
-Confirm the exact suite and topic names from current vendor docs when you pin packages—do not invent plugins ([adaptation notes](../docs/adaptation-notes/limo.md)).
+Confirm the exact suite and topic names from current vendor docs when you pin packages—do not invent plugins ([adaptation notes](../docs/adaptation-notes/limo.md)).[^fn-limo-ros2]
 
 ## 5.2 Range-bearing and beam models
 
@@ -114,6 +114,9 @@ Always confirm with `ros2 topic list`—vendor Gazebo bringup may rename IMU top
 - [sensor_msgs (Humble)](https://docs.ros2.org/humble/api/sensor_msgs/index-msg.html)
 - Vendor Limo sensor documentation (pin each term)
 - Forster et al., IMU preintegration — optional grad reading
+
+[^fn-limo-ros2]: AgileX limo_ros2 packages (course humble pin); see [Bibliography: limo_ros2](#bib-limo-ros2).
+[^fn-probabilistic-robotics]: Bayes filters, mapping, and SLAM vocabulary; see [Bibliography: Probabilistic Robotics](#bib-probabilistic-robotics).
 
 ## Pedagogical defaults (resolved)
 

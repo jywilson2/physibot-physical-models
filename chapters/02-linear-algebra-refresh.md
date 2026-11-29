@@ -34,7 +34,7 @@ u^{\top} v = \sum_{i=1}^{n} u_{i} v_{i}, \qquad
 
 Geometric intuition: \(u^{\top} v = \|u\|\|v\|\cos\theta\). Orthogonality (\(u^{\top} v = 0\)) appears constantly—wheel axes, principal axes of uncertainty ellipses, and columns of rotation matrices.
 
-Weighted norms matter for estimation. If \(P\) is a covariance, the Mahalanobis distance \(\sqrt{r^{\top} P^{-1} r}\) measures how surprising a residual \(r\) is. We return to this in Chapter 06.
+Weighted norms matter for estimation. If \(P\) is a covariance, the Mahalanobis distance \(\sqrt{r^{\top} P^{-1} r}\) measures how surprising a residual \(r\) is. We return to this in Chapter 06.[^fn-probabilistic-robotics]
 
 ## 2.3 Matrices as linear maps
 
@@ -197,6 +197,8 @@ print("T_WS =\n", T_WS)
 - Solà et al., “A micro Lie theory for state estimation in robotics” (arXiv) — optional grad depth.
 - [REP 105: Coordinate Frames for Mobile Platforms](https://www.ros.org/reps/rep-0105.html)
 - [tf2 documentation (Humble)](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Tf2-Main.html)
+
+[^fn-probabilistic-robotics]: Bayes filters, mapping, and SLAM vocabulary; see [Bibliography: Probabilistic Robotics](#bib-probabilistic-robotics).
 
 ## Pedagogical defaults (resolved)
 

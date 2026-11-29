@@ -22,7 +22,7 @@ The course is written for a **mixed undergraduate / graduate** audience. We assu
 Two design choices shape everything that follows:
 
 1. **Simulation and Docker first.** You can complete early chapters without touching a physical robot. The same containers later host Nav2 and (via NVIDIA’s images) Isaac Lab workloads.
-2. **Adapt, don’t invent.** AgileX Limo ROS 2 packages, [Navigation2](https://docs.nav2.org/), and [NVIDIA Isaac Lab](https://isaac-sim.github.io/IsaacLab/) already solve hard integration problems. PhysiBot wraps and teaches those stacks; it does not rebuild them from scratch. Adaptation notes live in [`docs/adaptation-notes/`](../docs/adaptation-notes/).
+2. **Adapt, don’t invent.** AgileX Limo ROS 2 packages,[^fn-limo-ros2] [Navigation2](https://docs.nav2.org/),[^fn-nav2-docs] and [NVIDIA Isaac Lab](https://isaac-sim.github.io/IsaacLab/)[^fn-isaac-lab] already solve hard integration problems. PhysiBot wraps and teaches those stacks; it does not rebuild them from scratch. Adaptation notes live in [`docs/adaptation-notes/`](../docs/adaptation-notes/).
 
 ## 1.2 The physical-models thread
 
@@ -74,10 +74,10 @@ The course robot is the **AgileX Limo Pro**. On-robot compute is an **NVIDIA Jet
 
 Primary references for the stack:
 
-- [ROS 2 Humble documentation](https://docs.ros.org/en/humble/)
-- [Nav2 documentation](https://docs.nav2.org/)
-- [Isaac Lab installation](https://docs.nvidia.com/isaaclab/isaac-lab/installation)
-- [Isaac Lab Docker guide](https://isaac-sim.github.io/IsaacLab/main/source/deployment/docker.html)
+- [ROS 2 Humble documentation](https://docs.ros.org/en/humble/)[^fn-ros2-humble]
+- [Nav2 documentation](https://docs.nav2.org/)[^fn-nav2-docs-primary]
+- [Isaac Lab installation](https://docs.nvidia.com/isaaclab/isaac-lab/installation)[^fn-isaac-lab-primary]
+- [Isaac Lab Docker guide](https://isaac-sim.github.io/IsaacLab/v3.0.0/source/deployment/docker.html)[^fn-isaac-lab-docker]
 
 ## 1.5 Repository map
 
@@ -186,13 +186,24 @@ This builds the workspace non-interactively and greps for `physibot` packages—
 ## 1.10 Further reading
 
 - Course overview: [`README.md`](../README.md), outline: [`00-outline.md`](00-outline.md)
-- [Docker Compose overview](https://docs.docker.com/compose/)
-- [colcon documentation](https://colcon.readthedocs.io/)
-- Thrun, Burgard, and Fox, *Probabilistic Robotics* — conceptual spine for Ch. 06–08 (we cite chapter-level ideas as we go)
+- [Docker Compose overview](https://docs.docker.com/compose/)[^fn-docker-compose]
+- [colcon documentation](https://colcon.readthedocs.io/)[^fn-colcon]
+- Thrun, Burgard, and Fox, *Probabilistic Robotics*[^fn-probabilistic-robotics] — conceptual spine for Ch. 06–08 (we cite chapter-level ideas as we go)
 - Siciliano and Khatib (eds.), *Springer Handbook of Robotics* — optional depth on mobile bases
 
 
 **Runnable lab writeup:** [`labs/01-docker-hello/`](../labs/01-docker-hello/).
+
+[^fn-limo-ros2]: AgileX limo_ros2 packages (course humble pin); see [Bibliography: limo_ros2](#bib-limo-ros2).
+[^fn-nav2-docs]: Navigation2 architecture and configuration; see [Bibliography: Nav2](#bib-nav2-docs).
+[^fn-nav2-docs-primary]: Navigation2 architecture and configuration; see [Bibliography: Nav2](#bib-nav2-docs).
+[^fn-isaac-lab]: Isaac Lab v3.0.0 installation and Humble ros2 profile; see [Bibliography: Isaac Lab](#bib-isaac-lab).
+[^fn-isaac-lab-primary]: Isaac Lab v3.0.0 installation and Humble ros2 profile; see [Bibliography: Isaac Lab](#bib-isaac-lab).
+[^fn-isaac-lab-docker]: Official Isaac Lab Docker / container workflows; see [Bibliography: Isaac Lab Docker](#bib-isaac-lab-docker).
+[^fn-ros2-humble]: Course ROS 2 Humble documentation hub; see [Bibliography: ROS 2 Humble](#bib-ros2-humble).
+[^fn-docker-compose]: Docker Compose everyday student workflow; see [Bibliography: Docker Compose](#bib-docker-compose).
+[^fn-colcon]: colcon ROS 2 workspace builds; see [Bibliography: colcon](#bib-colcon).
+[^fn-probabilistic-robotics]: Bayes filters, mapping, and SLAM vocabulary; see [Bibliography: Probabilistic Robotics](#bib-probabilistic-robotics).
 
 ## Pedagogical defaults (resolved)
 
