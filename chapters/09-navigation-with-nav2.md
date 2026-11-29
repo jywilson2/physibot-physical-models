@@ -13,7 +13,7 @@
 
 ## 9.1 Why Nav2 is the course navigator
 
-[Navigation2](https://docs.nav2.org/) is the ROS 2 successor to `move_base`: modular, behavior-tree driven, and actively maintained. PhysiBot **adapts** official tutorials and existing Limo Nav2 examples rather than writing a custom stack ([adaptation notes](../docs/adaptation-notes/nav2.md)). Your physical-model knowledge shows up in parameters: footprint, acceleration limits, inflation radii, and controller tuning.
+[Navigation2](https://docs.nav2.org/)[^fn-nav2-docs] is the ROS 2 successor to `move_base`: modular, behavior-tree driven, and actively maintained. PhysiBot **adapts** official tutorials and existing Limo Nav2 examples rather than writing a custom stack ([adaptation notes](../docs/adaptation-notes/nav2.md)).[^fn-limo-ros2] Your physical-model knowledge shows up in parameters: footprint, acceleration limits, inflation radii, and controller tuning.
 
 ## 9.2 Architecture tour
 
@@ -47,8 +47,8 @@ When adapting YAML into `physibot_bringup/config/`:
 
 ### Controller default: DWB (+ MPPI note)
 
-- **Default:** [DWB (Dynamic Window Approach)](https://docs.nav2.org/) local controller — transparent for teaching cost/critic tradeoffs on a slow differential base.
-- **Advanced / optional:** [MPPI](https://docs.nav2.org/) — sampling-based MPC-style controller; useful as a grad comparison or when DWB struggles in clutter. Not required for the base lab.
+- **Default:** [DWB (Dynamic Window Approach)](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/controller_plugins/dwb_controller/)[^fn-nav2-dwb] local controller — transparent for teaching cost/critic tradeoffs on a slow differential base.
+- **Advanced / optional:** [MPPI](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/controller_plugins/mppi_controller/configuring_mppic/)[^fn-nav2-mppi][^fn-mppi-williams2017] — sampling-based MPC-style controller; useful as a grad comparison or when DWB struggles in clutter. Not required for the base lab.
 
 Course YAML lives in [`nav2_params.yaml`](../code/ros2_ws/src/physibot_bringup/config/nav2_params.yaml). Enable Nav2 via Compose profile `nav2` (`INSTALL_NAV2=1` on `ros2_nav2`), not by bloating the everyday image.
 
@@ -103,6 +103,13 @@ After a successful run, write half a page: where did a **kinematic** assumption 
 
 
 **Runnable lab writeup:** [`labs/09-nav2/`](../labs/09-nav2/).
+
+[^fn-nav2-docs]: Navigation2 architecture and configuration; see [Bibliography: Nav2](#bib-nav2-docs).
+[^fn-limo-ros2]: AgileX limo_ros2 packages (course humble pin); see [Bibliography: limo_ros2](#bib-limo-ros2).
+
+[^fn-nav2-dwb]: Nav2 DWB local controller (course teaching default); see [Bibliography: Nav2 DWB](#bib-nav2-dwb).
+[^fn-nav2-mppi]: Nav2 MPPI controller configuration (sampling vocabulary); see [Bibliography: Nav2 MPPI](#bib-nav2-mppi).
+[^fn-mppi-williams2017]: Information-theoretic MPPI (sampling-based MPC); see [Bibliography: Williams MPPI](#bib-mppi-williams2017).
 
 ## Pedagogical defaults (resolved)
 

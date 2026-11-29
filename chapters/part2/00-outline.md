@@ -6,7 +6,7 @@
 
 ## What this Part 2 is
 
-An **alternate navigation arc** that replaces the classical **AMCL → SLAM / occupancy → Nav2** sequence with a **latent world-model** stack: train a **DreamerV3-class RSSM** in Isaac Lab (DreamerNav-style: depth + local occupancy → RSSM), build **BEV occupancy grid logits** as the neural map, plan with **MPPI-in-latent**, then **fine-tune on the AgileX Limo Pro** using the **stock Jetson Orin Nano** (heavy pretrain on DGX Sparks). Sim-first still applies; GPU time is **not** hard-capped for students.
+An **alternate navigation arc** that replaces the classical **AMCL → SLAM / occupancy → Nav2** sequence with a **latent world-model** stack: train a **DreamerV3-class RSSM**[^fn-dreamerv3] in Isaac Lab (DreamerNav-style:[^fn-dreamernav] depth + local occupancy → RSSM), build **BEV occupancy grid logits**[^fn-occworld] as the neural map, plan with **MPPI-in-latent**[^fn-mppi-williams2017][^fn-nav2-mppi], then **fine-tune on the AgileX Limo Pro** using the **stock Jetson Orin Nano** (heavy pretrain on DGX Sparks). Sim-first still applies; GPU time is **not** hard-capped for students.
 
 This Part 2 is a **second track** that **sits as an addition** beside the existing textbook. It does **not** delete or globally rewrite Chapters 07–09 on `main`. Cohorts may run the classical Nav2 track, this learned-nav track, or both as staff assign.
 
@@ -14,7 +14,7 @@ This Part 2 is a **second track** that **sits as an addition** beside the existi
 
 | Layer | Default |
 |-------|---------|
-| World model | **DreamerV3-class RSSM** (household / indoor wheeled effectiveness first; stand-alone trainability secondary) |
+| World model | **DreamerV3-class RSSM**[^fn-dreamer-rssm] (household / indoor wheeled effectiveness first; stand-alone trainability secondary) |
 | Neural map | **BEV occupancy grid logits** (height-aware 3D occ may project to BEV; not pure NeRF) |
 | Planner | **MPPI-in-latent** (Nav2 MPPI vocabulary continuity) |
 | Export | Separate Quarto now (`textbook/physibot-part2.qmd`); **eventually append** into the main textbook PDF |
@@ -105,3 +105,14 @@ Prefer adapting existing Isaac Lab / ROS 2 Humble / Limo examples over greenfiel
 - Shipping trained policy weights or a full student GPU cluster playbook.
 - Removing Nav2 packages / labs from the classical tree.
 - Claiming first-party DreamerV3 or Limo gym tasks exist on the Lab pin (adapt Cartpole / H1 / Jetbot + course RSSM overlay instead).
+
+[^fn-dreamerv3]: DreamerV3 world model (course RSSM family); see [Bibliography: DreamerV3](#bib-dreamerv3).
+[^fn-dreamernav]: DreamerNav-style indoor world-model navigation; see [Bibliography: DreamerNav](#bib-dreamernav).
+[^fn-occworld]: OccWorld occupancy world model (neural map inspiration); see [Bibliography: OccWorld](#bib-occworld).
+[^fn-mppi-williams2017]: Information-theoretic MPPI (sampling-based MPC); see [Bibliography: Williams MPPI](#bib-mppi-williams2017).
+[^fn-nav2-mppi]: Nav2 MPPI controller configuration (sampling vocabulary); see [Bibliography: Nav2 MPPI](#bib-nav2-mppi).
+[^fn-dreamer-rssm]: Dreamer RSSM and latent imagination; see [Bibliography: Dreamer RSSM](#bib-dreamer-rssm).
+
+## Bibliography
+
+Shared course references (footnotes link here): [`../bibliography.md`](../bibliography.md).

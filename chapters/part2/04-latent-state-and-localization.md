@@ -14,7 +14,7 @@
 
 ## 4.1 Belief without particles (as the default)
 
-Classical Ch. 07 centers AMCL on a known occupancy map. Part 2’s default is: the world model’s latent (and optional pose head) **is** the belief for planning. Particles may still appear as a teaching contrast or as a bootstrap for map-frame alignment—not as the stack you ship for this track’s Nav2 replacement.
+Classical Ch. 07 centers AMCL[^fn-nav2-amcl][^fn-mcl-fox1999] on a known occupancy map. Part 2’s default is: the world model’s latent (and optional pose head) **is** the belief for planning.[^fn-dreamer-rssm] Particles may still appear as a teaching contrast or as a bootstrap for map-frame alignment—not as the stack you ship for this track’s Nav2 replacement.[^fn-probabilistic-robotics]
 
 ## 4.2 Section skeleton (to expand)
 
@@ -29,6 +29,11 @@ Classical Ch. 07 centers AMCL on a known occupancy map. Part 2’s default is: t
 
 1. Map AMCL’s motion + measurement update onto encoder + dynamics steps.
 2. Propose a recovery behavior when latent reconstruction error spikes (without calling Nav2 recoveries).
+
+[^fn-nav2-amcl]: Nav2 AMCL configuration for known-map localization; see [Bibliography: Nav2 AMCL](#bib-nav2-amcl).
+[^fn-mcl-fox1999]: Monte Carlo Localization (particle filters); see [Bibliography: Fox et al. MCL](#bib-mcl-fox1999).
+[^fn-dreamer-rssm]: Dreamer RSSM and latent imagination; see [Bibliography: Dreamer RSSM](#bib-dreamer-rssm).
+[^fn-probabilistic-robotics]: Bayes filters, mapping, and SLAM vocabulary; see [Bibliography: Probabilistic Robotics](#bib-probabilistic-robotics).
 
 ## Pedagogical defaults (sketch)
 

@@ -24,6 +24,7 @@ CHAPTERS=(
   "${ROOT}/chapters/12-orin-nano-deploy.md"
   "${ROOT}/chapters/13-dgx-spark-training.md"
   "${ROOT}/chapters/14-capstone.md"
+  "${ROOT}/chapters/bibliography.md"
 )
 
 # Chapters use \(...\) / \[...\] math; enable those extensions explicitly.

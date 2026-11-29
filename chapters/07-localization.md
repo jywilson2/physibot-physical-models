@@ -30,7 +30,7 @@ Represent belief by samples \(\{x_{t}^{[i]}, w_{t}^{[i]}\}_{i=1}^{N}\):
 2. **Weight** by the measurement likelihood \(p(z_{t}\mid x_{t}, m)\) (likelihood field / beam model).
 3. **Resample** so that high-weight particles survive.
 
-AMCL (Adaptive Monte Carlo Localization) adjusts \(N\) and recovers from failures—Nav2’s classical localization workhorse. Read the conceptual overview in [Nav2 documentation](https://docs.nav2.org/) and the upstream AMCL literature rather than reimplementing resampling tricks in coursework unless assigned.
+AMCL (Adaptive Monte Carlo Localization) adjusts \(N\) and recovers from failures—Nav2’s classical localization workhorse.[^fn-mcl-fox1999][^fn-nav2-amcl] Read the conceptual overview in [Nav2 documentation](https://docs.nav2.org/)[^fn-nav2-docs] and the upstream AMCL literature rather than reimplementing resampling tricks in coursework unless assigned.
 
 ## 7.3 Nav2 localization bringup (adapt, don’t invent)
 
@@ -107,6 +107,10 @@ Absolute Trajectory Error (ATE) after time alignment is standard in SLAM literat
 
 
 **Runnable lab writeup:** [`labs/07-localization/`](../labs/07-localization/).
+
+[^fn-mcl-fox1999]: Monte Carlo Localization (particle filters); see [Bibliography: Fox et al. MCL](#bib-mcl-fox1999).
+[^fn-nav2-amcl]: Nav2 AMCL configuration for known-map localization; see [Bibliography: Nav2 AMCL](#bib-nav2-amcl).
+[^fn-nav2-docs]: Navigation2 architecture and configuration; see [Bibliography: Nav2](#bib-nav2-docs).
 
 ## Pedagogical defaults (resolved)
 

@@ -1,12 +1,11 @@
 # PhysiBot — STATUS (professor review handoff)
 
-**Phase:** Part 2 learned-navigation **sketch** on branch `learned_navigation` (addition to textbook; classical Nav2 track unchanged on `main`).  
-**Last updated:** 2026-11-28  
-**Active branch for this handoff:** `learned_navigation` (PR #7 → `main`; professor authorized merge)  
+**Phase:** Classical + Part 2 sketch on `main`; bibliography / linked footnotes pass in progress.  
+**Last updated:** 2026-11-29  
 **Default / classical track:** `main`  
 
-**Landed on main:** PR #1 (progressive labs), PR #2 (full textbook narrative), PR #3 (review packaging), PR #4 (labs STATUS), PR #5 (narrative STATUS), export refresh after #4/#5.  
-**This branch:** Alternate **Part 2** outline + chapter stubs + lab sketches (no full training pipelines yet). Teaching-stack defaults **fully locked 2026-11-28** (Q1–Q8); **stock Limo Orin Nano** is the only assumed on-robot compute.
+**Landed on main:** PR #1 (progressive labs), PR #2 (full textbook narrative), PR #3 (review packaging), PR #4 (labs STATUS), PR #5 (narrative STATUS), export refresh after #4/#5, PR #7 (Part 2 learned-nav sketch).  
+**Newest textbook pass:** Shared [`chapters/bibliography.md`](chapters/bibliography.md) (numbered entries with direct URLs + 1–2 sentence “why cited” blurbs); in-chapter Markdown footnotes `[^fn-…]` link to `#bib-…` anchors. Wired into `textbook/physibot.qmd`, `textbook/physibot-part2.qmd`, and Pandoc `export-stub.sh`.
 
 ---
 

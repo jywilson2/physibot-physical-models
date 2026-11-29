@@ -8,12 +8,12 @@
 
 1. State the Bayes filter recursion in robotics language.
 2. Derive and use a linear Kalman filter; extend to an EKF for unicycle pose.
-3. Know when to reach for UKF or particle filters.
+3. Know when to reach for UKF or particle filters.[^fn-mcl-fox1999]
 4. Diagnose inconsistency and covariance tuning problems on a simulated example.
 
 ## 6.1 Probabilistic state estimation
 
-Let \(x_{k}\) be the state (e.g. pose and maybe biases) and \(z_{k}\) a measurement. The **Bayes filter** updates a belief \(\mathrm{bel}(x_{k}) = p(x_{k}\mid z_{1:k}, u_{1:k})\):
+Let \(x_{k}\) be the state (e.g. pose and maybe biases) and \(z_{k}\) a measurement. The **Bayes filter** updates a belief \(\mathrm{bel}(x_{k}) = p(x_{k}\mid z_{1:k}, u_{1:k})\):[^fn-probabilistic-robotics]
 
 **Predict**
 
@@ -115,6 +115,9 @@ Replay a bag from Chapter 05 and compare fused yaw from IMU+odom vs. odom alone 
 - Barfoot — *State Estimation for Robotics*.
 - [robot_localization docs](https://docs.ros.org/en/humble/p/robot_localization/)
 - Julier & Uhlmann — UKF original papers (grad)
+
+[^fn-probabilistic-robotics]: Bayes filters, mapping, and SLAM vocabulary; see [Bibliography: Probabilistic Robotics](#bib-probabilistic-robotics).
+[^fn-mcl-fox1999]: Monte Carlo Localization (particle filters); see [Bibliography: Fox et al. MCL](#bib-mcl-fox1999).
 
 ## Pedagogical defaults (resolved)
 

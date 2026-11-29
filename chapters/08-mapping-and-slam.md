@@ -19,11 +19,11 @@ Chapter 07 assumed a known map. **SLAM** (Simultaneous Localization and Mapping)
 2. Save `map.pgm` + `map.yaml`.
 3. Freeze the map and run AMCL + Nav2 for day-to-day autonomy.
 
-PhysiBot follows that pattern. Research frontiers (NeRF maps, learned SLAM) are optional graduate digressions—not the lab path.
+PhysiBot follows that pattern. Research frontiers (NeRF maps, learned SLAM / occupancy world models[^fn-occworld]) are optional graduate digressions—not the lab path.
 
 ## 8.2 Occupancy grid mapping
 
-Discretize the plane into cells \(m_{i} \in \{\mathrm{free}, \mathrm{occupied}\}\) (in practice: log-odds probabilities). Each scan at a known pose updates cells along rays with an inverse sensor model. If pose were perfect, mapping would be “just” painting. Pose error smears walls—hence joint SLAM.
+Discretize the plane into cells \(m_{i} \in \{\mathrm{free}, \mathrm{occupied}\}\) (in practice: log-odds probabilities).[^fn-probabilistic-robotics] Each scan at a known pose updates cells along rays with an inverse sensor model. If pose were perfect, mapping would be “just” painting. Pose error smears walls—hence joint SLAM.
 
 **Resolution tradeoff.** Finer grids look sharp but cost CPU/memory and punish tiny calibration errors. Start with the resolution used in Nav2 tutorials for TurtleBot-scale robots, then match Limo footprint practice.
 
@@ -34,7 +34,7 @@ Discretize the plane into cells \(m_{i} \in \{\mathrm{free}, \mathrm{occupied}\}
 | EKF / FastSLAM lineage | Augment state with landmarks or particles over maps | Online, historically influential |
 | Pose-graph / optimization | Nodes = poses; edges = odometry & loop closures; optimize | Dominant in modern 2D lidar tools |
 
-[slam_toolbox](https://github.com/SteveMacenski/slam_toolbox) (commonly paired with Nav2) embodies the pose-graph style for 2D laser mapping with lifelong options. Prefer it or a vendor-recommended Limo SLAM demo over writing your own graph optimizer.
+[slam_toolbox](https://github.com/SteveMacenski/slam_toolbox)[^fn-slam-toolbox] (commonly paired with Nav2) embodies the pose-graph style for 2D laser mapping with lifelong options. Prefer it or a vendor-recommended Limo SLAM demo over writing your own graph optimizer.
 
 ## 8.4 Course choice and adaptation
 
@@ -91,6 +91,10 @@ Then restart Chapter 07 localization using **your** map.
 
 
 **Runnable lab writeup:** [`labs/08-mapping/`](../labs/08-mapping/).
+
+[^fn-slam-toolbox]: Pose-graph 2D laser SLAM used with Nav2; see [Bibliography: slam_toolbox](#bib-slam-toolbox).
+[^fn-occworld]: OccWorld occupancy world model (neural map inspiration); see [Bibliography: OccWorld](#bib-occworld).
+[^fn-probabilistic-robotics]: Bayes filters, mapping, and SLAM vocabulary; see [Bibliography: Probabilistic Robotics](#bib-probabilistic-robotics).
 
 ## Pedagogical defaults (resolved)
 

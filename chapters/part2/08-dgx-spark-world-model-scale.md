@@ -7,7 +7,7 @@
 ## Learning outcomes
 
 1. Explain Sparks as shared instruments for WM pretrain / heavy fine-tune—not personal GPUs.
-2. Submit or run a containerized Isaac Lab world-model job on a Spark using the term pin.
+2. Submit or run a containerized Isaac Lab[^fn-isaac-lab-docker] world-model job on a Spark using the term pin.[^fn-spark-isaac]
 3. Sync checkpoints into the course artifact layout for Orin deploy / fine-tune (P2-07).
 4. Compare laptop vs. Spark turnaround for the same teaching config.
 
@@ -29,7 +29,12 @@ Course policy for this track: **no hard student GPU-time caps** as a pedagogical
 1. Draw a dataflow: Spark train → artifact store → Orin pull → fine-tune → metrics back.
 2. Propose a “teaching vs. stretch” config pair for one booking slot.
 
+[^fn-isaac-lab-docker]: Official Isaac Lab Docker / container workflows; see [Bibliography: Isaac Lab Docker](#bib-isaac-lab-docker).
+[^fn-spark-isaac]: NVIDIA DGX Spark Isaac Lab/Sim playbook; see [Bibliography: Spark Isaac](#bib-spark-isaac).
+[^fn-isaac-lab]: Isaac Lab v3.0.0 installation and Humble ros2 profile; see [Bibliography: Isaac Lab](#bib-isaac-lab).
+[^fn-spark-isaac-sample]: NVIDIA DGX Spark Isaac Lab/Sim playbook; see [Bibliography: Spark Isaac](#bib-spark-isaac).
+
 ## Pedagogical defaults (sketch)
 
-- Same Isaac Lab **`v3.0.0`** pin as P2-02; on Spark follow NVIDIA playbook revision when it differs from the annotated tag (`STATUS.md` Q4).
-- Prefer adapting Lab’s Docker / `container.py` path over custom cluster scripts; smoke with **`Isaac-Velocity-Rough-H1`**.
+- Same Isaac Lab **`v3.0.0`** pin as P2-02;[^fn-isaac-lab] on Spark follow NVIDIA playbook revision when it differs from the annotated tag (`STATUS.md` Q4).
+- Prefer adapting Lab’s Docker / `container.py` path over custom cluster scripts; smoke with **`Isaac-Velocity-Rough-H1`**.[^fn-spark-isaac-sample]

@@ -25,13 +25,13 @@ Treat Sparks like any shared GPU instrument:
 4. Leave the machine cleaner than you found it: stop containers, free GPUs, delete scratch that is not cited in your handin.
 5. Prefer shorter teaching configs first; scale one axis per booking (Ch. 13 lab).
 
-Exact hostnames, queue scripts, and mount points stay lab-local. Student everyday ROS work remains on [`docker/compose.yaml`](../docker/compose.yaml). Sparks are for Chapter 10-scale jobs done properly and for capstone training. Pin Isaac Lab **`v3.0.0`** on Sparks unless staff announce a newer verified tag.
+Exact hostnames, queue scripts, and mount points stay lab-local. Student everyday ROS work remains on [`docker/compose.yaml`](../docker/compose.yaml). Sparks are for Chapter 10-scale jobs done properly and for capstone training. Pin Isaac Lab **`v3.0.0`** on Sparks unless staff announce a newer verified tag.[^fn-spark-isaac][^fn-isaac-lab]
 
 ## 13.2 Containerized training aligned with Isaac Lab
 
 Follow the same upstream path as Chapter 10:
 
-- [Isaac Lab Docker guide](https://isaac-sim.github.io/IsaacLab/main/source/deployment/docker.html)
+- [Isaac Lab Docker guide](https://isaac-sim.github.io/IsaacLab/v3.0.0/source/deployment/docker.html)[^fn-isaac-lab-docker]
 - Lab `container.py` / Compose profiles (`base`, `ros2`, …)
 
 On Sparks:
@@ -92,6 +92,10 @@ Training on a Spark does not deploy itself. Export the policy/residual in the fo
 - Isaac Lab Docker + training tutorials
 - Lab-internal Spark onboarding doc (LMS; may include secrets—keep out of git)
 - [`docs/adaptation-notes/isaac-lab.md`](../docs/adaptation-notes/isaac-lab.md)
+
+[^fn-spark-isaac]: NVIDIA DGX Spark Isaac Lab/Sim playbook; see [Bibliography: Spark Isaac](#bib-spark-isaac).
+[^fn-isaac-lab]: Isaac Lab v3.0.0 installation and Humble ros2 profile; see [Bibliography: Isaac Lab](#bib-isaac-lab).
+[^fn-isaac-lab-docker]: Official Isaac Lab Docker / container workflows; see [Bibliography: Isaac Lab Docker](#bib-isaac-lab-docker).
 
 ## Pedagogical defaults (resolved)
 

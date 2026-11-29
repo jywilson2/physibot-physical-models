@@ -66,3 +66,7 @@ format:
 \newpage
 
 {{< include ../chapters/part2/09-capstone-learned-navigation.md >}}
+
+\newpage
+
+{{< include ../chapters/bibliography.md >}}

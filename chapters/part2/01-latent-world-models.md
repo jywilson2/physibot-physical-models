@@ -9,8 +9,8 @@
 
 By the end of this chapter you should be able to:
 
-1. Define a **DreamerV3-class RSSM** world model (encoder + latent dynamics + decoder / heads) used for navigation.
-2. Contrast **MPPI-in-latent** rollout planning with classical global planners on occupancy costmaps.
+1. Define a **DreamerV3-class RSSM**[^fn-dreamerv3] world model (encoder + latent dynamics + decoder / heads) used for navigation.
+2. Contrast **MPPI-in-latent**[^fn-mppi-williams2017] rollout planning with classical global planners on occupancy costmaps.
 3. Place **BEV occupancy grid logits** as inputs or side products of the world model (preview of P2-03).
 4. State why PhysiBot Part 2 treats Nav2 as the *other* track, not a residual wrapper around a neural policy.
 
@@ -28,7 +28,7 @@ Navigation then becomes: choose actions whose **imagined** rollouts reach a goal
 
 ## 1.2 Why not pure imitation of `cmd_vel`?
 
-Locked course architecture: **DreamerV3-class RSSM** with **MPPI-in-latent** planning — not sensor→twist imitation as the primary story. DreamerNav-style teaching path: **depth + local occupancy → RSSM**. Household / indoor wheeled effectiveness comes first; stand-alone trainability is secondary. Imitation can bootstrap, but the pedagogical spine is:
+Locked course architecture: **DreamerV3-class RSSM** with **MPPI-in-latent** planning — not sensor→twist imitation as the primary story. DreamerNav-style[^fn-dreamernav] teaching path: **depth + local occupancy → RSSM**. A lidar DreamerV3 navigation codebase[^fn-wm-lidar-nav] is a useful open example of attaching RSSMs to wheeled robots. Household / indoor wheeled effectiveness comes first; stand-alone trainability is secondary. Imitation can bootstrap, but the pedagogical spine is:
 
 - Learn RSSM dynamics \(f_\psi\) (and related heads) that support multi-step imagination.
 - Plan by **MPPI-style** sampling of action sequences in latent space.
@@ -47,6 +47,11 @@ Locked course architecture: **DreamerV3-class RSSM** with **MPPI-in-latent** pla
 
 1. Given a Part 1 EKF block diagram, redraw it with \(z_t\) and a rollout planner instead of AMCL + Nav2 controller.
 2. List three failure modes unique to open-loop latent rollouts vs. DWB on a costmap.
+
+[^fn-dreamerv3]: DreamerV3 world model (course RSSM family); see [Bibliography: DreamerV3](#bib-dreamerv3).
+[^fn-mppi-williams2017]: Information-theoretic MPPI (sampling-based MPC); see [Bibliography: Williams MPPI](#bib-mppi-williams2017).
+[^fn-dreamernav]: DreamerNav-style indoor world-model navigation; see [Bibliography: DreamerNav](#bib-dreamernav).
+[^fn-wm-lidar-nav]: Open DreamerV3 + lidar mobile-robot navigation code; see [Bibliography: lidar WM nav](#bib-wm-lidar-nav).
 
 ## Pedagogical defaults (sketch)
 

@@ -100,9 +100,14 @@ Use Chapters 01–13 as a library: cite them; do not paste them.
 
 ## 14.9 Further reading
 
-- Your own annotated bibliography from the semester
-- Nav2, Isaac Lab, and AgileX docs as cited in earlier chapters
+- Your own annotated bibliography from the semester (start from [`bibliography.md`](bibliography.md))[^fn-cc-by-nc]
+- Nav2, Isaac Lab, and AgileX docs as cited in earlier chapters (see the course [Bibliography](bibliography.md))[^fn-nav2-docs][^fn-isaac-lab][^fn-limo-ros2]
 - Capstone examples from prior cohorts (when available on LMS)
+
+[^fn-nav2-docs]: Navigation2 architecture and configuration; see [Bibliography: Nav2](#bib-nav2-docs).
+[^fn-isaac-lab]: Isaac Lab v3.0.0 installation and Humble ros2 profile; see [Bibliography: Isaac Lab](#bib-isaac-lab).
+[^fn-limo-ros2]: AgileX limo_ros2 packages (course humble pin); see [Bibliography: limo_ros2](#bib-limo-ros2).
+[^fn-cc-by-nc]: Textbook narrative license CC BY-NC 4.0; see [Bibliography: CC BY-NC](#bib-cc-by-nc).
 
 ## Pedagogical defaults (resolved)
 

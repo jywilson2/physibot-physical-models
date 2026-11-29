@@ -85,3 +85,7 @@ format:
 \newpage
 
 {{< include ../chapters/14-capstone.md >}}
+
+\newpage
+
+{{< include ../chapters/bibliography.md >}}

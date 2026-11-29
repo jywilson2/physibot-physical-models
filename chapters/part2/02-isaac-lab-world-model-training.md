@@ -7,8 +7,8 @@
 
 ## Learning outcomes
 
-1. Run Isaac Lab via the official **`ros2`** Docker profile (**Humble**) at pin **`v3.0.0`** (kept for DGX Spark + ROS — see `STATUS.md` Q4).
-2. Adapt upstream examples into a **DreamerV3-class RSSM** training loop: RL smoke **`Isaac-Cartpole`**, Spark sample **`Isaac-Velocity-Rough-H1`**, wheeled via Jetbot/diff-drive + external-task template (no first-party Limo gym ID on the pin).
+1. Run Isaac Lab via the official **`ros2`** Docker profile (**Humble**) at pin **`v3.0.0`**[^fn-isaac-lab][^fn-isaac-lab-docker] (kept for DGX Spark + ROS — see `STATUS.md` Q4).
+2. Adapt upstream examples into a **DreamerV3-class RSSM**[^fn-dreamerv3] training loop: RL smoke **`Isaac-Cartpole`**, Spark sample **`Isaac-Velocity-Rough-H1`**,[^fn-spark-isaac] wheeled via Jetbot/diff-drive + external-task template (no first-party Limo gym ID on the pin).
 3. Log checkpoints, rollouts, and metrics into the course artifact layout (not git blobs).
 4. Explain sim-first gates before any on-robot fine-tune.
 
@@ -39,6 +39,11 @@ Concrete paths: [`docs/adaptation-notes/isaac-lab.md`](../../docs/adaptation-not
 
 1. Diff a classical Lab 10 “policy” README against Part 2 Lab 1: what changes when the target is a world model?
 2. Propose a minimum viable metric set (prediction error, rollout horizon usefulness, collision proxy).
+
+[^fn-isaac-lab]: Isaac Lab v3.0.0 installation and Humble ros2 profile; see [Bibliography: Isaac Lab](#bib-isaac-lab).
+[^fn-isaac-lab-docker]: Official Isaac Lab Docker / container workflows; see [Bibliography: Isaac Lab Docker](#bib-isaac-lab-docker).
+[^fn-dreamerv3]: DreamerV3 world model (course RSSM family); see [Bibliography: DreamerV3](#bib-dreamerv3).
+[^fn-spark-isaac]: NVIDIA DGX Spark Isaac Lab/Sim playbook; see [Bibliography: Spark Isaac](#bib-spark-isaac).
 
 ## Pedagogical defaults (sketch)
 
